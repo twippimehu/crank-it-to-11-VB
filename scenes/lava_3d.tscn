@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://qvxh8l1j205g"]
 
+[ext_resource type="Script" uid="uid://6sehu8a03tif" path="res://lava_3d.gd" id="1_aefao"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7gqt"]
 albedo_color = Color(0.7521674, 0.3463764, 0.045730606, 1)
 
@@ -11,6 +13,7 @@ size = Vector3(100, 1, 100)
 size = Vector3(100, 1, 100)
 
 [node name="Lava_3D" type="Node3D" unique_id=1363747631]
+script = ExtResource("1_aefao")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280227791]
 mesh = SubResource("BoxMesh_rw746")
