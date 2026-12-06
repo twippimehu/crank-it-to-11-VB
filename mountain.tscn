@@ -45,6 +45,7 @@ data = PackedVector3Array(109.2288, 10.778999, 18.483599, 110.461296, 8.874599, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 513, 326, 151)
 
 [node name="remeshy_print_200mm_1796568128164" parent="Mountain" index="0" unique_id=1949367484]
+transform = Transform3D(1.7600001, 0, 0, 0, 1.1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_er23v")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Mountain/remeshy_print_200mm_1796568128164" index="0" unique_id=1249779879]
