@@ -1,5 +1,17 @@
 [gd_scene format=3 uid="uid://ch0ryomwodax4"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1r12"]
+albedo_color = Color(0.93762004, 0.47452658, 0.30975404, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k440o"]
+albedo_color = Color(0.21181244, 0.24744618, 0.115164705, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpy6v"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jn3p"]
+albedo_color = Color(0.47755384, 0.10031552, 0.08782802, 1)
+
 [node name="Forest" type="Node3D" unique_id=1025168366]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1113103693]
@@ -14,23 +26,28 @@ size = Vector3(60, 1, 60)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -10)
 use_collision = true
 size = Vector3(10, 3, 10)
+material = SubResource("StandardMaterial3D_e1r12")
 
 [node name="Step1" type="CSGBox3D" parent="." unique_id=1813675491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.615121, 0.5, -16.98064)
 use_collision = true
 size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_k440o")
 
 [node name="Step3" type="CSGBox3D" parent="." unique_id=1083075473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.977274, 0.5, -10.202672)
 use_collision = true
 size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_bpy6v")
 
 [node name="Step2" type="CSGBox3D" parent="." unique_id=1628238099]
 transform = Transform3D(0.79598844, -0.6053118, 0, 0.6053118, 0.79598844, 0, 0, 0, 1, 8.098344, 1.5, -16.96976)
 use_collision = true
 size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_8jn3p")
 
 [node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 14.829008, 1.5155191, -11.149847)
 use_collision = true
 size = Vector3(4, 0.5, 8)
+material = SubResource("StandardMaterial3D_k440o")
