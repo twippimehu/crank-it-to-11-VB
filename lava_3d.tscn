@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://owdvvpud84pn"]
+
+[ext_resource type="Script" uid="uid://nuvs36fqyumc" path="res://lava_3d.gd" id="1_aefao"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7gqt"]
+albedo_color = Color(0.7521674, 0.3463764, 0.045730606, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rw746"]
+material = SubResource("StandardMaterial3D_l7gqt")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pqw7v"]
+size = Vector3(100, 1, 100)
+
+[node name="Lava_3D" type="Node3D" unique_id=1363747631]
+script = ExtResource("1_aefao")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280227791]
+mesh = SubResource("BoxMesh_rw746")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=591200193]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=893070653]
+shape = SubResource("BoxShape3D_pqw7v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=272618678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 23, 87)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=1794782362]
+transform = Transform3D(0.20424692, -0.9787661, 0.017337568, 0.42075285, 0.10376597, 0.9012209, -0.8838835, -0.17677689, 0.43301252, -20, -2, -94)
