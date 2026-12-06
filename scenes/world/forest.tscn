@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ch0ryomwodax4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xa11k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xa11k"]
+size = Vector3(128.422, 0, 174.833)
+
+[node name="Forest" type="Node3D" unique_id=1025168366]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=880305598]
+
+[node name="StartingGround" type="StaticBody3D" parent="Terrain" unique_id=424541215]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StartingGround" unique_id=151567154]
+shape = SubResource("BoxShape3D_xa11k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StartingGround" unique_id=801686276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8837991, 0.6952591, 5.2564163)
+mesh = SubResource("BoxMesh_xa11k")
+
+[node name="Trees" type="Node3D" parent="." unique_id=30492789]
+
+[node name="Rocks" type="Node3D" parent="." unique_id=1594716346]
+
+[node name="Bushes" type="Node3D" parent="." unique_id=1292050605]
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=591842323]

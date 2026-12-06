@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+const FRICTION = 18.0
+const ACCELERATION = 25.0
+const AIR_CONTROL = 0.5
 
 @export var mouse_sensitivity = 0.002
 
