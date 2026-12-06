@@ -1,16 +1,25 @@
 
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
-const FRICTION = 18.0
-const ACCELERATION = 25.0
-const AIR_CONTROL = 0.5
+@export_group("Movement")
+@export var speed := 8.0                 # top runn speed ( m/s )
+@export var ground_acceleration := 60.0  # how fast you reach top speed on ground
+@export var ground_friction := 40.0      # how fast you stop when no key is held
+@export var air_acceleration := 20.0     # how much you can steer in the air
 
+@export_group("Jumping")
+@export var jump_velocity := 7.5         # upward speed at jump start
+@export var gravity_multiplier := 1.8    # higher = snappier, less floaty
+@export var jump_cut := 0.5              # releasing jump early multiplies upward speed by this
+@export var coyote_time := 0.1           # grace period to jump after leaving a ledge
+@export var jump_buffer_time := 0.1      # grace period for pressing jump just before
+
+@export_group("Camera")
 @export var mouse_sensitivity = 0.002
-
 @onready var camera_pivot = $CameraPivot
 
+var coyote_timer := 0.0
+var jump_buffer_timer := 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -39,23 +48,55 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# gravity
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	var on_floor := is_on_floor()
 
-	# jump
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# movement
-	var input_dir := Input.get_vector("left", "right", "up", "down")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+	# timers
+	if on_floor:
+		coyote_timer = coyote_time
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		coyote_timer = max(coyote_timer - delta, 0.0)
+
+	if Input.is_action_just_pressed("ui_accept"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0)
+
+	#grav
+	if not on_floor:
+		velocity += get_gravity() * gravity_multiplier * delta
+
+	#jump
+	var jumped := false
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+		velocity.y = jump_velocity
+		jump_buffer_timer = 0.0
+		coyote_timer = 0.0
+		jumped = true
+
+	# releasing jump early while rising gives a shorter hop
+	if Input.is_action_just_released("ui_accept") and velocity.y > 0.0:
+		velocity.y *= jump_cut
+
+	# horizontal movement
+	var input_dir := Input.get_vector("left", "right", "up", "down")
+	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
+
+	# a frame where you jump counts as in the air so friction cant eat momentum
+	if on_floor and not jumped:
+		if direction != Vector3.ZERO:
+			horizontal = horizontal.move_toward(direction * speed, ground_acceleration * delta)
+		else:
+			horizontal = horizontal.move_toward(Vector3.ZERO, ground_friction * delta)
+	else:
+		# air: you can add speed in your input direction up to the top speed,
+		# but excess momentum (from a fast jump) is never taken away
+		if direction != Vector3.ZERO:
+			var along := horizontal.dot(direction)
+			var add := clampf(speed - along, 0.0, air_acceleration * delta)
+			horizontal += direction * add
+
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 
 	move_and_slide()
