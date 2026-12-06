@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://n0afkpikxthy"]
 
 [ext_resource type="Texture2D" uid="uid://c0siaqx5o3pvu" path="res://assets/qwantani_dusk_2_puresky_4k.exr" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://b5hg7wyhbj2r6" path="res://scenes/main.gd" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://y8db8cxbkchr" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://owdvvpud84pn" path="res://scenes/lava_3d.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://dgl3a8dsdkeur" path="res://scenes/Mountain.glb" id="5_tbgi4"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
 panorama = ExtResource("1_0wfyh")
@@ -25,7 +28,13 @@ size = Vector3(30, 1, 30)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xa11k"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Main" type="Node3D" unique_id=1558849365]
+[node name="Main" type="Node3D" unique_id=1558849365 node_paths=PackedStringArray("player", "lava", "world_environment", "look_target", "crank_display")]
+script = ExtResource("1_tefeu")
+player = NodePath("Player")
+lava = NodePath("Lava")
+world_environment = NodePath("WorldEnvironment")
+look_target = NodePath("LookTarget")
+crank_display = NodePath("HUD/CrankDisplay")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1427783324]
 transform = Transform3D(0.99221426, 0.08023771, -0.095252454, 0.08960139, 0.07131335, 0.9934213, 0.08650262, -0.9942215, 0.06356871, 0, 12.949844, -0.053341866)
@@ -45,7 +54,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13533592, 0.060007095, 0.0
 mesh = SubResource("BoxMesh_xa11k")
 
 [node name="Player" parent="." unique_id=1635731042 node_paths=PackedStringArray("debug_label") groups=["player"] instance=ExtResource("2_sugp2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -2)
+speed = 8.0
+sprint_speed = 13.0
+ground_acceleration = 60.0
+ground_friction = 40.0
+air_acceleration = 20.0
+jump_velocity = 7.5
+gravity_multiplier = 2.0
+jump_cut = 0.5
+coyote_time = 0.1
+jump_buffer_time = 0.1
+base_fov = 80.0
+max_fov_bonus = 18.0
+fov_full_speed = 13.0
+tilt_smoothing = 6.0
 debug_label = NodePath("../HUD/DebugLabel")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1307940986]
@@ -95,8 +118,57 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "Speed: 0.0"
 
+[node name="CrankDisplay" type="Control" parent="HUD" unique_id=1302034629]
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -174.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 164.0
+grow_horizontal = 0
+script = ExtResource("4_o6xl0")
+
+[node name="Title" type="Label" parent="HUD/CrankDisplay" unique_id=2098575520]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.95686275, 0.8901961, 0.69803923, 1)
+theme_override_colors/font_outline_color = Color(0.31548518, 0.13848794, 0.010089649, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "CRANK"
+horizontal_alignment = 1
+
+[node name="Number" type="Label" parent="HUD/CrankDisplay" unique_id=674713199]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9098039, 0.72156864, 0.2901961, 1)
+theme_override_colors/font_outline_color = Color(0.3026535, 0.157745, 0.07251827, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 96
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Forest" parent="." unique_id=1025168366 instance=ExtResource("3_sugp2")]
 
-[node name="Lava_3D" parent="." unique_id=1363747631 instance=ExtResource("4_jyhfs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+[node name="Lava" parent="." unique_id=1363747631 instance=ExtResource("4_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 rise_speed = 0.0
+
+[node name="Mountain" parent="." unique_id=770239587 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1.4535842, 0, 0, 0, 1.4687259, 0, 0, 0, 1.3134139, 0, -3.9834747, -521.015)
+
+[node name="LookTarget" type="Marker3D" parent="." unique_id=186441108]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 7.4516535, 175.09972, -188.74643)

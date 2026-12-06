@@ -1,3 +1,5 @@
+class_name Player
+
 
 extends CharacterBody3D
 
@@ -30,17 +32,21 @@ extends CharacterBody3D
 @onready var camera_pivot = $CameraPivot
 
 @export_group("Debug")
-@export var debug_label: Label  # assign in the Inspector. F3 toggle
+@export var debug_label: Label  
 
 var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
 var is_sprinting := false
+var controls_enabled := true
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not controls_enabled:
+		return
 	if event is InputEventMouseMotion:
 		# horizontal rotation
 		rotate_y(-event.relative.x * look_sensitivity)
@@ -76,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyote_timer = max(coyote_timer - delta, 0.0)
 
-	if Input.is_action_just_pressed("ui_accept"):
+	if controls_enabled and Input.is_action_just_pressed("ui_accept"):
 		jump_buffer_timer = jump_buffer_time
 	else:
 		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0)
@@ -98,7 +104,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= jump_cut
 
 	# horizontal movement and sprint yada yada
-	var input_dir := Input.get_vector("left", "right", "up", "down")
+	var input_dir := Vector2.ZERO
+	if controls_enabled:
+		input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
 	# sprint only while holding the key and actually moving

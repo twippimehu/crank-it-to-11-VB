@@ -44,7 +44,7 @@ data = PackedVector3Array(109.2288, 10.778999, 18.483599, 110.461296, 8.874599, 
 [node name="Mountain" parent="." unique_id=2004202325 instance=ExtResource("1_er23v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 513, 326, 151)
 
-[node name="remeshy_print_200mm_1796568128164" parent="Mountain" index="0" unique_id=1949367484]
+[node name="remeshy_print_200mm_1796568128164" parent="Mountain" index="0" unique_id=1178351122]
 transform = Transform3D(1.7600001, 0, 0, 0, 1.1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_er23v")
 
@@ -57,7 +57,7 @@ shape = SubResource("ConcavePolygonShape3D_dhbab")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 513, 326, 151)
 
 [node name="Player" parent="." unique_id=1635731042 instance=ExtResource("2_dhbab")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 443, 371, 207)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 443, 391.205, 207)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1439795948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 379, 0)
