@@ -6,8 +6,10 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xa11k"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1635731042]
+[node name="Player" type="CharacterBody3D" unique_id=1635731042 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_3vyb7")
+camera = NodePath("CameraPivot/Camera3D")
+tilt_amount = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1065926886]
 shape = SubResource("CapsuleShape3D_xa11k")

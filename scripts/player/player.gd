@@ -9,10 +9,19 @@ extends CharacterBody3D
 
 @export_group("Jumping")
 @export var jump_velocity := 7.5         # upward speed at jump start
-@export var gravity_multiplier := 2.4    # higher = snappier, less floaty
+@export var gravity_multiplier := 2    # higher = snappier, less floaty
 @export var jump_cut := 0.5              # releasing jump early multiplies upward speed by this
 @export var coyote_time := 0.1           # grace period to jump after leaving a ledge
 @export var jump_buffer_time := 0.1      # grace period for pressing jump just before
+
+@export_group("Speed Feel")
+@export var camera: Camera3D
+@export var base_fov := 80.0            # FOV when standing still
+@export var max_fov_bonus := 25.0       # extra degrees at top speed
+@export var fov_full_speed := 12.0      # horizontal speed (m/s) where the bonus maxes out
+@export var fov_smoothing := 6.0
+@export var tilt_amount := 2.0          # degrees of roll when strafing
+@export var tilt_smoothing := 8.0
 
 @export_group("Camera")
 @export var mouse_sensitivity = 0.002
@@ -107,6 +116,21 @@ func _physics_process(delta: float) -> void:
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 
+func _process(delta: float) -> void:
+	if camera == null:
+		return
+
+	# fov widens as horizontal speed goes up, starts at half of top speed
+	var h_speed := Vector2(velocity.x, velocity.z).length()
+	var t := clampf(inverse_lerp(speed * 0.5, fov_full_speed, h_speed), 0.0, 1.0)
+	var target_fov := base_fov + max_fov_bonus * t
+	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-fov_smoothing * delta))
+
+	# slight roll toward the direction youre strafing
+	var strafe := Input.get_axis("left", "right")
+	var target_roll := deg_to_rad(-strafe * tilt_amount)
+	camera.rotation.z = lerpf(camera.rotation.z, target_roll, 1.0 - exp(-tilt_smoothing * delta))
+
 	move_and_slide()
 	
 	
@@ -116,3 +140,6 @@ func _physics_process(delta: float) -> void:
 		debug_label.text = "Speed: %.1f m/s\nVertical: %.1f m/s\nOn floor: %s" % [
 			horizontal_speed, velocity.y, is_on_floor()
 		]
+		
+		
+		
