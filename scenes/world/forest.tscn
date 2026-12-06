@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://ch0ryomwodax4"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvyim"]
+albedo_color = Color(0.2740593, 0.3239257, 0.13925323, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1r12"]
 albedo_color = Color(0.93762004, 0.47452658, 0.30975404, 1)
 
@@ -21,9 +24,10 @@ transform = Transform3D(-0.97996414, -0.19689739, -0.030027939, -0.019053603, -0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17423248, -0.585968, -0.034942627)
 use_collision = true
 size = Vector3(60, 1, 60)
+material = SubResource("StandardMaterial3D_tvyim")
 
 [node name="Hill1" type="CSGBox3D" parent="." unique_id=312928042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1345057, -10)
 use_collision = true
 size = Vector3(10, 3, 10)
 material = SubResource("StandardMaterial3D_e1r12")
