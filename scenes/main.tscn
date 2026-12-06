@@ -21,7 +21,7 @@ size = Vector3(30, 1, 30)
 size = Vector3(30, 1, 30)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68myj"]
-albedo_color = Color(0.45994395, 0.99100596, 0.8674518, 1)
+albedo_color = Color(0.7767924, 0.9573447, 0.46355617, 1)
 
 [node name="Main" type="Node3D" unique_id=1558849365]
 
