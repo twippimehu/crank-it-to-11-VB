@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c0siaqx5o3pvu" path="res://assets/qwantani_dusk_2_puresky_4k.exr" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://y8db8cxbkchr" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://owdvvpud84pn" path="res://scenes/lava_3d.tscn" id="4_jyhfs"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
 panorama = ExtResource("1_0wfyh")
@@ -43,7 +44,7 @@ shape = SubResource("BoxShape3D_xa11k")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13533592, 0.060007095, 0.029378891)
 mesh = SubResource("BoxMesh_xa11k")
 
-[node name="Player" parent="." unique_id=1635731042 node_paths=PackedStringArray("debug_label") instance=ExtResource("2_sugp2")]
+[node name="Player" parent="." unique_id=1635731042 node_paths=PackedStringArray("debug_label") groups=["player"] instance=ExtResource("2_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
 debug_label = NodePath("../HUD/DebugLabel")
 
@@ -95,3 +96,6 @@ theme_override_constants/outline_size = 6
 text = "Speed: 0.0"
 
 [node name="Forest" parent="." unique_id=1025168366 instance=ExtResource("3_sugp2")]
+
+[node name="Lava_3D" parent="." unique_id=1363747631 instance=ExtResource("4_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
