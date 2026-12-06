@@ -20,6 +20,9 @@ size = Vector3(30, 1, 30)
 [sub_resource type="BoxMesh" id="BoxMesh_xa11k"]
 size = Vector3(30, 1, 30)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68myj"]
+albedo_color = Color(0.45994395, 0.99100596, 0.8674518, 1)
+
 [node name="Main" type="Node3D" unique_id=1558849365]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1427783324]
@@ -35,7 +38,9 @@ environment = SubResource("Environment_xa11k")
 shape = SubResource("BoxShape3D_xa11k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=455420410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13533592, 0.060007095, 0.029378891)
 mesh = SubResource("BoxMesh_xa11k")
+surface_material_override/0 = SubResource("StandardMaterial3D_68myj")
 
 [node name="Player" parent="." unique_id=1635731042 instance=ExtResource("2_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010410786, 2.5556583, -0.012582779)
