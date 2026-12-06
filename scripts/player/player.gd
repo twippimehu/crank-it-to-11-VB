@@ -5,11 +5,11 @@ extends CharacterBody3D
 @export var speed := 8.0                 # top runn speed ( m/s )
 @export var ground_acceleration := 60.0  # how fast you reach top speed on ground
 @export var ground_friction := 40.0      # how fast you stop when no key is held
-@export var air_acceleration := 20.0     # how much you can steer in the air
+@export var air_acceleration := 20     # how much you can steer in the air
 
 @export_group("Jumping")
 @export var jump_velocity := 7.5         # upward speed at jump start
-@export var gravity_multiplier := 1.8    # higher = snappier, less floaty
+@export var gravity_multiplier := 2.4    # higher = snappier, less floaty
 @export var jump_cut := 0.5              # releasing jump early multiplies upward speed by this
 @export var coyote_time := 0.1           # grace period to jump after leaving a ledge
 @export var jump_buffer_time := 0.1      # grace period for pressing jump just before
@@ -17,6 +17,9 @@ extends CharacterBody3D
 @export_group("Camera")
 @export var mouse_sensitivity = 0.002
 @onready var camera_pivot = $CameraPivot
+
+@export_group("Debug")
+@export var debug_label: Label  # assign in the Inspector. F3 toggle
 
 var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
@@ -37,6 +40,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			deg_to_rad(-89),
 			deg_to_rad(89)
 		)
+
+	# F3 toggles the debug readout
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F3:
+		if debug_label:
+			debug_label.visible = not debug_label.visible
 
 	# release mouse with esc
 	if event.is_action_pressed("cancel"):
@@ -100,3 +108,11 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 
 	move_and_slide()
+	
+	
+	# debug readout (after move_and_slide so it shows the real velocity)
+	if debug_label and debug_label.visible:
+		var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+		debug_label.text = "Speed: %.1f m/s\nVertical: %.1f m/s\nOn floor: %s" % [
+			horizontal_speed, velocity.y, is_on_floor()
+		]
