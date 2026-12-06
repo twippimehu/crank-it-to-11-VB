@@ -1,19 +1,43 @@
 [gd_scene format=3 uid="uid://owdvvpud84pn"]
 
-[ext_resource type="Script" uid="uid://nuvs36fqyumc" path="res://scripts/world/lava_3d.gd" id="1_aefao"]
+[sub_resource type="GDScript" id="GDScript_84yc4"]
+script/source = "extends Node3D
+# Called when the node enters the scene tree for the first time.
+
+@export var rise_speed: float = 0.5
+# Called when the node enters the scene tree for the first time.
+
+	
+func _process(delta: float) -> void:
+	var growth = rise_speed * delta
+
+	# Grow the visible lava upwards
+	$MeshInstance3D.scale.y += growth
+	$MeshInstance3D.position.y += growth / 2.0
+
+	# Grow the detection area upwards
+	$Area3D.scale.y += growth
+	$Area3D.position.y += growth / 2.0
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body.is_in_group(\"player\"):
+		print(\"Player died: \", name)
+		get_tree().reload_current_scene.call_deferred()
+"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7gqt"]
 albedo_color = Color(0.7521674, 0.3463764, 0.045730606, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_rw746"]
 material = SubResource("StandardMaterial3D_l7gqt")
-size = Vector3(100, 1, 100)
+size = Vector3(370.64105, 1, 386.81958)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pqw7v"]
 size = Vector3(100, 1, 100)
 
 [node name="Lava_3D" type="Node3D" unique_id=1363747631]
-script = ExtResource("1_aefao")
+script = SubResource("GDScript_84yc4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280227791]
 mesh = SubResource("BoxMesh_rw746")
@@ -22,3 +46,5 @@ mesh = SubResource("BoxMesh_rw746")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=893070653]
 shape = SubResource("BoxShape3D_pqw7v")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -8,8 +8,24 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1635731042 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_3vyb7")
+speed = null
+sprint_speed = null
+ground_acceleration = null
+ground_friction = null
+air_acceleration = null
+jump_velocity = null
+gravity_multiplier = null
+jump_cut = null
+coyote_time = null
+jump_buffer_time = null
 camera = NodePath("CameraPivot/Camera3D")
+base_fov = null
+max_fov_bonus = null
+fov_full_speed = null
+fov_smoothing = null
 tilt_amount = 1.0
+tilt_smoothing = null
+mouse_sensitivity = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1065926886]
 shape = SubResource("CapsuleShape3D_xa11k")

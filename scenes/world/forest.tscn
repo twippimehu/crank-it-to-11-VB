@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://ch0ryomwodax4"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tbgi4"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jyhfs"]
+width = 896
+noise = SubResource("FastNoiseLite_tbgi4")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvyim"]
 albedo_color = Color(0.2740593, 0.3239257, 0.13925323, 1)
+albedo_texture = SubResource("NoiseTexture2D_jyhfs")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1r12"]
 albedo_color = Color(0.93762004, 0.47452658, 0.30975404, 1)

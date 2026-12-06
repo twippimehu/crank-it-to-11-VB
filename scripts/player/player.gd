@@ -3,13 +3,14 @@ extends CharacterBody3D
 
 @export_group("Movement")
 @export var speed := 8.0                 # top runn speed ( m/s )
+@export var sprint_speed := 13.0
 @export var ground_acceleration := 60.0  # how fast you reach top speed on ground
 @export var ground_friction := 40.0      # how fast you stop when no key is held
-@export var air_acceleration := 20     # how much you can steer in the air
+@export var air_acceleration := 20.0     # how much you can steer in the air
 
 @export_group("Jumping")
 @export var jump_velocity := 7.5         # upward speed at jump start
-@export var gravity_multiplier := 2    # higher = snappier, less floaty
+@export var gravity_multiplier := 2.0    # higher = snappier, less floaty
 @export var jump_cut := 0.5              # releasing jump early multiplies upward speed by this
 @export var coyote_time := 0.1           # grace period to jump after leaving a ledge
 @export var jump_buffer_time := 0.1      # grace period for pressing jump just before
@@ -17,14 +18,15 @@ extends CharacterBody3D
 @export_group("Speed Feel")
 @export var camera: Camera3D
 @export var base_fov := 80.0            # FOV when standing still
-@export var max_fov_bonus := 25.0       # extra degrees at top speed
-@export var fov_full_speed := 12.0      # horizontal speed (m/s) where the bonus maxes out
-@export var fov_smoothing := 6.0
-@export var tilt_amount := 2.0          # degrees of roll when strafing
-@export var tilt_smoothing := 8.0
+@export var max_fov_bonus := 18.0       # extra degrees at top speed
+@export var fov_full_speed := 13.0      # horizontal speed (m/s) where the bonus maxes out
+@export var fov_widen_smoothing := 5.0
+@export var fov_narrow_smoothing := 3.0
+@export var tilt_amount := 1.0          # degrees of roll when strafing
+@export var tilt_smoothing := 6.0
 
 @export_group("Camera")
-@export var mouse_sensitivity = 0.002
+@export var look_sensitivity := 0.002
 @onready var camera_pivot = $CameraPivot
 
 @export_group("Debug")
@@ -32,6 +34,7 @@ extends CharacterBody3D
 
 var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
+var is_sprinting := false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -40,10 +43,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		# horizontal rotation
-		rotate_y(-event.relative.x * mouse_sensitivity)
+		rotate_y(-event.relative.x * look_sensitivity)
 
 		# vertical camera rotation
-		camera_pivot.rotate_x(-event.relative.y * mouse_sensitivity)
+		camera_pivot.rotate_x(-event.relative.y * look_sensitivity)
 		camera_pivot.rotation.x = clamp(
 			camera_pivot.rotation.x,
 			deg_to_rad(-89),
@@ -94,15 +97,21 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("ui_accept") and velocity.y > 0.0:
 		velocity.y *= jump_cut
 
-	# horizontal movement
+	# horizontal movement and sprint yada yada
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+
+	# sprint only while holding the key and actually moving
+	is_sprinting = Input.is_action_pressed("sprint") and input_dir != Vector2.ZERO
+	var target_speed := sprint_speed if is_sprinting else speed
+
+	#horizontal movement
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 
-	# a frame where you jump counts as in the air so friction cant eat momentum
+	# jumpbuffer
 	if on_floor and not jumped:
 		if direction != Vector3.ZERO:
-			horizontal = horizontal.move_toward(direction * speed, ground_acceleration * delta)
+			horizontal = horizontal.move_toward(direction * target_speed, ground_acceleration * delta)
 		else:
 			horizontal = horizontal.move_toward(Vector3.ZERO, ground_friction * delta)
 	else:
@@ -110,11 +119,12 @@ func _physics_process(delta: float) -> void:
 		# but excess momentum (from a fast jump) is never taken away
 		if direction != Vector3.ZERO:
 			var along := horizontal.dot(direction)
-			var add := clampf(speed - along, 0.0, air_acceleration * delta)
+			var add := clampf(target_speed - along, 0.0, air_acceleration * delta)
 			horizontal += direction * add
 
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
+
 
 func _process(delta: float) -> void:
 	if camera == null:
@@ -124,11 +134,14 @@ func _process(delta: float) -> void:
 	var h_speed := Vector2(velocity.x, velocity.z).length()
 	var t := clampf(inverse_lerp(speed * 0.5, fov_full_speed, h_speed), 0.0, 1.0)
 	var target_fov := base_fov + max_fov_bonus * t
-	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-fov_smoothing * delta))
+
+# widen quickly, narrow slowly
+	var smoothing := fov_widen_smoothing if target_fov > camera.fov else fov_narrow_smoothing
+	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-smoothing * delta))
 
 	# slight roll toward the direction youre strafing
-	var strafe := Input.get_axis("left", "right")
-	var target_roll := deg_to_rad(-strafe * tilt_amount)
+	var lateral := velocity.dot(global_transform.basis.x)
+	var target_roll := deg_to_rad(-clampf(lateral / sprint_speed, -1.0, 1.0) * tilt_amount)
 	camera.rotation.z = lerpf(camera.rotation.z, target_roll, 1.0 - exp(-tilt_smoothing * delta))
 
 	move_and_slide()
