@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://n0afkpikxthy"]
+
+[ext_resource type="Texture2D" uid="uid://c0siaqx5o3pvu" path="res://assets/qwantani_dusk_2_puresky_4k.exr" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://y8db8cxbkchr" path="res://scenes/player.tscn" id="2_sugp2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
+panorama = ExtResource("1_0wfyh")
+
+[sub_resource type="Sky" id="Sky_7dm0k"]
+sky_material = SubResource("PanoramaSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_xa11k"]
+background_mode = 2
+background_energy_multiplier = 0.2
+sky = SubResource("Sky_7dm0k")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xa11k"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xa11k"]
+size = Vector3(30, 1, 30)
+
+[node name="Main" type="Node3D" unique_id=1558849365]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1427783324]
+transform = Transform3D(0.99221426, 0.08023771, -0.095252454, 0.08960139, 0.07131335, 0.9934213, 0.08650262, -0.9942215, 0.06356871, 0, 12.949844, -0.053341866)
+light_color = Color(0.9297146, 0.9297147, 0.9297146, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2116660210]
+environment = SubResource("Environment_xa11k")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1096612000]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1525315817]
+shape = SubResource("BoxShape3D_xa11k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=455420410]
+mesh = SubResource("BoxMesh_xa11k")
+
+[node name="Player" parent="." unique_id=1635731042 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010410786, 2.5556583, -0.012582779)
