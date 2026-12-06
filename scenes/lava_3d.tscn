@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://qvxh8l1j205g"]
+[gd_scene format=3 uid="uid://owdvvpud84pn"]
 
-[ext_resource type="Script" uid="uid://6sehu8a03tif" path="res://lava_3d.gd" id="1_aefao"]
+[ext_resource type="Script" uid="uid://nuvs36fqyumc" path="res://scripts/world/lava_3d.gd" id="1_aefao"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7gqt"]
 albedo_color = Color(0.7521674, 0.3463764, 0.045730606, 1)
