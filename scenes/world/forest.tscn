@@ -6,7 +6,7 @@
 transform = Transform3D(-0.97996414, -0.19689739, -0.030027939, -0.019053603, -0.057396043, 0.99816966, -0.19826046, 0.97874266, 0.05249446, 0, 317.35138, 0)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=991563275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17423248, -0.585968, -0.034942627)
 use_collision = true
 size = Vector3(60, 1, 60)
 
@@ -15,10 +15,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -10)
 use_collision = true
 size = Vector3(10, 3, 10)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1813675491]
+[node name="Step1" type="CSGBox3D" parent="." unique_id=1813675491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.615121, 0.5, -16.98064)
+use_collision = true
+size = Vector3(4, 1, 4)
+
+[node name="Step3" type="CSGBox3D" parent="." unique_id=1083075473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.977274, 0.5, -10.202672)
+use_collision = true
 size = Vector3(4, 1, 4)
 
 [node name="Step2" type="CSGBox3D" parent="." unique_id=1628238099]
 transform = Transform3D(0.79598844, -0.6053118, 0, 0.6053118, 0.79598844, 0, 0, 0, 1, 8.098344, 1.5, -16.96976)
+use_collision = true
 size = Vector3(4, 1, 4)
+
+[node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 14.829008, 1.5155191, -11.149847)
+use_collision = true
+size = Vector3(4, 0.5, 8)
