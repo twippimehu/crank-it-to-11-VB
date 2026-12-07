@@ -18,9 +18,7 @@ var section := 1
 
 
 func _ready() -> void:
-	# Set the fog on every start: the Environment resource is shared and keeps
-	# runtime changes, so without this a restart after dying would keep the
-	# thin reveal fog.
+	# fog
 	var env := world_environment.environment
 	env.fog_enabled = true
 	env.fog_density = forest_fog_density
