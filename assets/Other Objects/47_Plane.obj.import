@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d2v0k2mkqxxrv"
+path="res://.godot/imported/47_Plane.obj-4f2441487a343e2bce5bcacd7a3a66ed.mesh"
+
+[deps]
+
+files=["res://.godot/imported/47_Plane.obj-4f2441487a343e2bce5bcacd7a3a66ed.mesh"]
+
+source_file="res://assets/Other Objects/47_Plane.obj"
+dest_files=["res://.godot/imported/47_Plane.obj-4f2441487a343e2bce5bcacd7a3a66ed.mesh", "res://.godot/imported/47_Plane.obj-4f2441487a343e2bce5bcacd7a3a66ed.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
