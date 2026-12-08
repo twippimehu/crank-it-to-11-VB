@@ -1,7 +1,6 @@
 extends Node3D
 
 @export var player: Player
-@export var lava: Lava
 @export var world_environment: WorldEnvironment
 @export var look_target: Node3D            # Marker3D the camera turns toward
 @export var crank_display: CrankDisplay
@@ -12,7 +11,6 @@ extends Node3D
 @export var turn_duration := 2.5           # seconds to turn toward the mountain
 @export var fog_lift_duration := 5.0       # seconds for the fog to clear
 @export var look_up_degrees := 12.0        # camera pitch at the end of the turn
-@export var lava_start_delay := 2.0        # seconds after control returns
 
 var section := 1
 
@@ -60,7 +58,4 @@ func _on_section_one_finished() -> void:
 	tween.tween_property(world_environment.environment, "fog_density", reveal_fog_density, fog_lift_duration)
 	await tween.finished
 
-	# player takes over again, then the lava starts
 	player.controls_enabled = true
-	await get_tree().create_timer(lava_start_delay).timeout
-	lava.start()
