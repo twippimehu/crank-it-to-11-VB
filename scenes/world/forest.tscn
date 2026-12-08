@@ -32,9 +32,9 @@ albedo_color = Color(0.47755384, 0.10031552, 0.08782802, 1)
 transform = Transform3D(-0.97996414, -0.19689739, -0.030027939, -0.019053603, -0.057396043, 0.99816966, -0.19826046, 0.97874266, 0.05249446, 0, 317.35138, 0)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=991563275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.565, -0.5, -51.292236)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.00296, -0.5, 9.4071045)
 use_collision = true
-size = Vector3(1953.6525, 1, 1754.1296)
+size = Vector3(2114.7883, 1, 2401.5308)
 material = SubResource("StandardMaterial3D_tvyim")
 
 [node name="Segment1" parent="." unique_id=920083406 instance=ExtResource("1_8jn3p")]
