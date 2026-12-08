@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dnfb4weqxat2q"]
+
+[ext_resource type="PackedScene" uid="uid://s4vw5re1osuh" path="res://assets/utility-helicopter_a7a6c2.glb" id="1_0d5e8"]
+[ext_resource type="Script" uid="uid://c6myadkorplnq" path="res://helicopter.gd" id="1_g2502"]
+
+[node name="Node3D" type="Node3D" unique_id=552038934]
+script = ExtResource("1_g2502")
+
+[node name="utility-helicopter_a7a6c22" parent="." unique_id=894916684 instance=ExtResource("1_0d5e8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27864325, 1.1920929e-07, -1.2241426)
