@@ -99,36 +99,30 @@ visible = false
 size = Vector3(4, 1, 4)
 material = SubResource("StandardMaterial3D_8jn3p")
 
-[node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 14.829008, 1.5155191, -11.149847)
-visible = false
-size = Vector3(4, 0.5, 8)
-material = SubResource("StandardMaterial3D_k440o")
-
 [node name="utility-helicopter_a7a6c22" parent="." unique_id=894916684 instance=ExtResource("3_bpy6v")]
 transform = Transform3D(-1.9264379, -0.51231956, 0.16237986, -0.53442764, 1.8899804, -0.37731016, -0.056795664, -0.40682238, -1.9573635, 868.75165, -0.091433525, 1116.127)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 512414263) index="0" unique_id=1019061634]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 260612225) index="0" unique_id=1019061634]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage/StaticBody3D" unique_id=1189406275]
 shape = SubResource("ConcavePolygonShape3D_bpy6v")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery" parent_id_path=PackedInt32Array(894916684, 916435807) index="0" unique_id=1209065111]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery" parent_id_path=PackedInt32Array(894916684, 2029178915) index="0" unique_id=1209065111]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery/StaticBody3D" unique_id=1522401301]
 shape = SubResource("ConcavePolygonShape3D_tvyim")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l" parent_id_path=PackedInt32Array(894916684, 1308441138) index="0" unique_id=1186538266]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l" parent_id_path=PackedInt32Array(894916684, 1254228995) index="0" unique_id=1186538266]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l/StaticBody3D" unique_id=1118327076]
 shape = SubResource("ConcavePolygonShape3D_euhvq")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r" parent_id_path=PackedInt32Array(894916684, 873354584) index="0" unique_id=849934597]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r" parent_id_path=PackedInt32Array(894916684, 892929056) index="0" unique_id=849934597]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r/StaticBody3D" unique_id=1504599513]
 shape = SubResource("ConcavePolygonShape3D_uuut2")
 
-[node name="rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="4" unique_id=1822062455]
+[node name="rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 169668441) index="4" unique_id=230203959]
 transform = Transform3D(0.9999999, 0, 0, -1.8626451e-09, 1, -1.4901161e-08, 3.7252903e-09, 1.4901161e-08, 0.99999994, 0.014190674, -0.050186157, 0.010040283)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor" index="0" unique_id=1936905264]
@@ -136,7 +130,7 @@ transform = Transform3D(0.9999999, 0, 0, -1.8626451e-09, 1, -1.4901161e-08, 3.72
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor/StaticBody3D" unique_id=432951546]
 shape = SubResource("ConcavePolygonShape3D_1da0x")
 
-[node name="main_rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="5" unique_id=262587032]
+[node name="main_rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 169668441) index="5" unique_id=13155204]
 transform = Transform3D(0.9953012, -0.0113656195, 0.096151695, 0.03802842, 0.959168, -0.28026888, -0.08904025, 0.28260875, 0.9550934, 2.2867432, 2.9810944, 0.23083496)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor" index="0" unique_id=1816033462]
@@ -144,7 +138,7 @@ transform = Transform3D(0.9953012, -0.0113656195, 0.096151695, 0.03802842, 0.959
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor/StaticBody3D" unique_id=737873980]
 shape = SubResource("ConcavePolygonShape3D_bowih")
 
-[node name="tail" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="6" unique_id=1067104461]
+[node name="tail" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 169668441) index="6" unique_id=1110723289]
 transform = Transform3D(0.9872604, -0.0025216257, -0.15908994, 0.089580014, 0.8351575, 0.5426669, 0.13149677, -0.55000514, 0.824744, -0.50405884, 1.8479767, -0.14929199)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail" index="0" unique_id=1327303225]
@@ -152,7 +146,7 @@ transform = Transform3D(0.9872604, -0.0025216257, -0.15908994, 0.089580014, 0.83
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail/StaticBody3D" unique_id=902493478]
 shape = SubResource("ConcavePolygonShape3D_vcop0")
 
-[node name="tail_rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="7" unique_id=1056493479]
+[node name="tail_rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 169668441) index="7" unique_id=898859188]
 transform = Transform3D(0.9999999, 0, 0, -1.8626451e-09, 1, -1.4901161e-08, 3.7252903e-09, 1.4901161e-08, 0.99999994, 1.386383, -0.69184875, -8.733002)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail_rotor" index="0" unique_id=829575057]
@@ -160,22 +154,22 @@ transform = Transform3D(0.9999999, 0, 0, -1.8626451e-09, 1, -1.4901161e-08, 3.72
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail_rotor/StaticBody3D" unique_id=1465818190]
 shape = SubResource("ConcavePolygonShape3D_8abk8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear" parent_id_path=PackedInt32Array(894916684, 1594590622) index="0" unique_id=1569937217]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear" parent_id_path=PackedInt32Array(894916684, 715586903) index="0" unique_id=1569937217]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear/StaticBody3D" unique_id=1656318199]
 shape = SubResource("ConcavePolygonShape3D_c0fsx")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose" parent_id_path=PackedInt32Array(894916684, 1449557437) index="0" unique_id=2111045133]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose" parent_id_path=PackedInt32Array(894916684, 1278365698) index="0" unique_id=2111045133]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose/StaticBody3D" unique_id=1920477934]
 shape = SubResource("ConcavePolygonShape3D_2ktbh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main" parent_id_path=PackedInt32Array(894916684, 254119583) index="0" unique_id=1364739553]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main" parent_id_path=PackedInt32Array(894916684, 1698979386) index="0" unique_id=1364739553]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main/StaticBody3D" unique_id=775512793]
 shape = SubResource("ConcavePolygonShape3D_fc6d8")
 
-[node name="lamps" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="11" unique_id=1091177109]
+[node name="lamps" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 169668441) index="11" unique_id=41603301]
 visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/lamps" index="0" unique_id=1752797186]
@@ -186,5 +180,11 @@ shape = SubResource("ConcavePolygonShape3D_5lvrk")
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1095037059]
 transform = Transform3D(-0.0513343, -0.22583397, -0.9728125, -0.29117733, 0.9351587, -0.20172773, 0.9552908, 0.2729053, -0.11376342, 862.37555, 3.536296, 1114.0426)
 light_energy = 0.104
+
+[node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 14.829008, 1.5155191, -11.149847)
+visible = false
+size = Vector3(4, 0.5, 8)
+material = SubResource("StandardMaterial3D_k440o")
 
 [editable path="utility-helicopter_a7a6c22"]
