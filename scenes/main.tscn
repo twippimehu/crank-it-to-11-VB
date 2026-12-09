@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cw61lvrkddmn1" path="res://assets/Vuori.glb" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dsnfj23vaxafq" path="res://assets/Gas Can .glb" id="5_tefeu"]
+[ext_resource type="PackedScene" uid="uid://c8m3nabwf0kgx" path="res://gas_can.tscn" id="6_o6xl0"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
 
@@ -182,6 +184,12 @@ shape = SubResource("BoxShape3D_tbgi4")
 
 [node name="West" type="CollisionShape3D" parent="MapBoundaries" unique_id=358322666]
 shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="Root Scene" parent="MapBoundaries" unique_id=765645030 instance=ExtResource("5_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 630.92706, 0.003470509, 868.05774)
+
+[node name="Gas Can" parent="MapBoundaries" unique_id=498367691 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 604.53174, 0.0069411374, 884.64197)
 
 [node name="Vuoret" type="Node" parent="." unique_id=304297285]
 
