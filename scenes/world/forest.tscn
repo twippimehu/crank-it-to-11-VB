@@ -100,7 +100,7 @@ size = Vector3(4, 1, 4)
 material = SubResource("StandardMaterial3D_8jn3p")
 
 [node name="utility-helicopter_a7a6c22" parent="." unique_id=894916684 instance=ExtResource("3_bpy6v")]
-transform = Transform3D(-1.9264379, -0.51231956, 0.16237986, -0.53442764, 1.8899804, -0.37731016, -0.056795664, -0.40682238, -1.9573635, 868.75165, -0.091433525, 1116.127)
+transform = Transform3D(-1.9264379, -0.51231956, 0.16237986, -0.53442764, 1.8899804, -0.37731016, -0.056795664, -0.40682238, -1.9573635, 721.6016, -0.091433525, 945.495)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 260612225) index="0" unique_id=1019061634]
 
@@ -178,7 +178,7 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_5lvrk")
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1095037059]
-transform = Transform3D(-0.0513343, -0.22583397, -0.9728125, -0.29117733, 0.9351587, -0.20172773, 0.9552908, 0.2729053, -0.11376342, 862.37555, 3.536296, 1114.0426)
+transform = Transform3D(-0.051334303, -0.22583397, -0.97281235, -0.29117736, 0.93515867, -0.20172772, 0.95529085, 0.27290535, -0.11376346, 673.36725, 3.536296, 950.3606)
 light_energy = 0.104
 
 [node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
