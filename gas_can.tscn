@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8m3nabwf0kgx"]
+
+[ext_resource type="PackedScene" uid="uid://dsnfj23vaxafq" path="res://assets/Gas Can .glb" id="1_0r51m"]
+[ext_resource type="Script" uid="uid://b38ujxokdh8et" path="res://assets/gas_can_.gd" id="2_4r0li"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pqw7v"]
+size = Vector3(0.96728516, 0.6393738, 0.8501053)
+
+[node name="Gas Can" type="RigidBody3D" unique_id=1213661459]
+script = ExtResource("2_4r0li")
+
+[node name="Root Scene" parent="." unique_id=765645030 instance=ExtResource("1_0r51m")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.26592398, -1.1920929e-07, -0.28294683)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=682870520]
+transform = Transform3D(1.4635165, 0, 0, 0, 2.8465936, 0, 0, 0, 0.55618644, -0.24897736, 0.9474778, -0.27314416)
+shape = SubResource("BoxShape3D_pqw7v")

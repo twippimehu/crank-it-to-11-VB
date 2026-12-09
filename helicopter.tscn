@@ -45,62 +45,62 @@ script = ExtResource("1_g2502")
 [node name="utility-helicopter_a7a6c22" parent="." unique_id=894916684 instance=ExtResource("1_0d5e8")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.27864325, 1.1920929e-07, -1.2241426)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 260612225) index="0" unique_id=843756634]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 512414263) index="0" unique_id=843756634]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage/StaticBody3D" unique_id=1464987705]
 shape = SubResource("ConcavePolygonShape3D_g2502")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery" parent_id_path=PackedInt32Array(894916684, 2029178915) index="0" unique_id=633905403]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery" parent_id_path=PackedInt32Array(894916684, 916435807) index="0" unique_id=633905403]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/livery/StaticBody3D" unique_id=388803697]
 shape = SubResource("ConcavePolygonShape3D_0lybf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l" parent_id_path=PackedInt32Array(894916684, 1254228995) index="0" unique_id=766681364]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l" parent_id_path=PackedInt32Array(894916684, 1308441138) index="0" unique_id=766681364]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_l/StaticBody3D" unique_id=1584390850]
 shape = SubResource("ConcavePolygonShape3D_l0d2j")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r" parent_id_path=PackedInt32Array(894916684, 892929056) index="0" unique_id=1875104500]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r" parent_id_path=PackedInt32Array(894916684, 873354584) index="0" unique_id=1875104500]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/door_r/StaticBody3D" unique_id=222863326]
 shape = SubResource("ConcavePolygonShape3D_ak3xl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor" parent_id_path=PackedInt32Array(894916684, 230203959) index="0" unique_id=2046221858]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor" parent_id_path=PackedInt32Array(894916684, 1822062455) index="0" unique_id=2046221858]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor/StaticBody3D" unique_id=1363891714]
 shape = SubResource("ConcavePolygonShape3D_ldnm7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor" parent_id_path=PackedInt32Array(894916684, 13155204) index="0" unique_id=570820766]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor" parent_id_path=PackedInt32Array(894916684, 262587032) index="0" unique_id=570820766]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor/StaticBody3D" unique_id=2108036357]
 shape = SubResource("ConcavePolygonShape3D_r3erv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail" parent_id_path=PackedInt32Array(894916684, 1110723289) index="0" unique_id=2012213195]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail" parent_id_path=PackedInt32Array(894916684, 1067104461) index="0" unique_id=2012213195]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail/StaticBody3D" unique_id=260961728]
 shape = SubResource("ConcavePolygonShape3D_xiqo5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail_rotor" parent_id_path=PackedInt32Array(894916684, 898859188) index="0" unique_id=2135765051]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail_rotor" parent_id_path=PackedInt32Array(894916684, 1056493479) index="0" unique_id=2135765051]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/tail_rotor/StaticBody3D" unique_id=178471942]
 shape = SubResource("ConcavePolygonShape3D_ga842")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear" parent_id_path=PackedInt32Array(894916684, 715586903) index="0" unique_id=294093115]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear" parent_id_path=PackedInt32Array(894916684, 1594590622) index="0" unique_id=294093115]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/gear/StaticBody3D" unique_id=691185580]
 shape = SubResource("ConcavePolygonShape3D_bduof")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose" parent_id_path=PackedInt32Array(894916684, 1278365698) index="0" unique_id=185696216]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose" parent_id_path=PackedInt32Array(894916684, 1449557437) index="0" unique_id=185696216]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_nose/StaticBody3D" unique_id=1401176525]
 shape = SubResource("ConcavePolygonShape3D_fn4vi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main" parent_id_path=PackedInt32Array(894916684, 1698979386) index="0" unique_id=139952658]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main" parent_id_path=PackedInt32Array(894916684, 254119583) index="0" unique_id=139952658]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/wheels_main/StaticBody3D" unique_id=1573376344]
 shape = SubResource("ConcavePolygonShape3D_p1l6f")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/lamps" parent_id_path=PackedInt32Array(894916684, 41603301) index="0" unique_id=257101482]
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/lamps" parent_id_path=PackedInt32Array(894916684, 1091177109) index="0" unique_id=257101482]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/lamps/StaticBody3D" unique_id=78139846]
 shape = SubResource("ConcavePolygonShape3D_r8kyb")
