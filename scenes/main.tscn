@@ -57,11 +57,10 @@ func _update_text() -> void:
 [sub_resource type="BoxShape3D" id="BoxShape3D_rw746"]
 size = Vector3(1, 1, 1.140625)
 
-[node name="Main" type="Node3D" unique_id=1558849365 node_paths=PackedStringArray("player", "world_environment", "look_target", "crank_display")]
+[node name="Main" type="Node3D" unique_id=1558849365 node_paths=PackedStringArray("player", "world_environment", "crank_display")]
 script = ExtResource("1_tefeu")
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
-look_target = NodePath("LookTarget")
 crank_display = NodePath("HUD/CrankDisplay")
 
 [node name="TaskPanel" parent="." unique_id=1871504374 instance=ExtResource("2_choun")]
@@ -206,9 +205,6 @@ vertical_alignment = 1
 
 [node name="Forest" parent="." unique_id=1025168366 instance=ExtResource("3_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13549042, 0, -0.13477707)
-
-[node name="LookTarget" type="Marker3D" parent="." unique_id=186441108]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 7.4516535, 175.09972, -188.74643)
 
 [node name="MapBoundaries" type="StaticBody3D" parent="." unique_id=432220824]
 
