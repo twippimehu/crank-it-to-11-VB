@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c8m3nabwf0kgx" path="res://gas_can.tscn" id="6_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dwlyk7vvj4c7g" path="res://hammer.tscn" id="8_85g3d"]
 [ext_resource type="PackedScene" uid="uid://c5rbdo3hmojjn" path="res://wrecked_car.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://cft1vdli2jtwy" path="res://tent.tscn" id="9_85g3d"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
 
@@ -481,8 +482,61 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269.27997, 2.3841858e-07, -0.
 [node name="CollisionShape3D" parent="Abandoned Car14/WreckedCar" index="1" unique_id=831290968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269.27856, 0.7897799, -0.27001953)
 
-[node name="Node3D" parent="." unique_id=409471716 instance=ExtResource("8_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75683594, 3.8146973e-06, 7.069702)
+[node name="Tent" type="Node" parent="." unique_id=1674867758]
+
+[node name="Hammer" parent="Tent" unique_id=67406521 instance=ExtResource("8_85g3d")]
+transform = Transform3D(0.00047671524, 0.7394057, -0.67326003, 0.9999998, -0.0006447275, 0, -0.00043406925, -0.6732599, -0.7394058, 508.14743, 1.4394615, 16.68351)
+
+[node name="Tent2" parent="Tent" unique_id=1355749462 instance=ExtResource("9_85g3d")]
+transform = Transform3D(-1.4788116, 0, -1.3465201, 0, 2, 0, 1.3465201, 0, -1.4788116, 510.60968, 3.8146973e-06, 8.205195)
+
+[node name="Tent2" type="Node" parent="." unique_id=1540203625]
+
+[node name="Hammer" parent="Tent2" unique_id=1594325788 instance=ExtResource("8_85g3d")]
+transform = Transform3D(-0.0006447275, -0.9999998, 0, 0.9999998, -0.0006447275, 0, 0, 0, 1, -396.54333, 1.4394615, 315.6887)
+
+[node name="Tent2" parent="Tent2" unique_id=1220080827 instance=ExtResource("9_85g3d")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -404.07208, 3.8146973e-06, 320.29987)
+
+[node name="Tent3" type="Node" parent="." unique_id=23881976]
+
+[node name="Hammer" parent="Tent3" unique_id=1548396452 instance=ExtResource("8_85g3d")]
+transform = Transform3D(0.00025652038, 0.39787403, 0.91744006, 0.9999998, -0.0006447275, 0, 0.0005914988, 0.9174399, -0.3978741, 474.24985, 1.4394615, 315.458)
+
+[node name="Tent2" parent="Tent3" unique_id=1131121366 instance=ExtResource("9_85g3d")]
+transform = Transform3D(-0.7957482, 0, 1.8348801, 0, 2, 0, -1.8348801, 0, -0.7957482, 481.47583, 3.8146973e-06, 320.53052)
+
+[node name="Tent4" type="Node" parent="." unique_id=1727009128]
+
+[node name="Hammer" parent="Tent4" unique_id=915462430 instance=ExtResource("8_85g3d")]
+transform = Transform3D(-0.00026841817, -0.41632804, -0.90921444, 0.9999998, -0.0006447275, 0, -0.00058619556, -0.90921426, 0.4163281, -106.85476, 1.4394615, -402.23145)
+
+[node name="Tent2" parent="Tent4" unique_id=1550858186 instance=ExtResource("9_85g3d")]
+transform = Transform3D(0.8326562, 0, -1.8184289, 0, 2, 0, 1.8184289, 0, 0.8326562, -114.18171, 3.8146973e-06, -407.15692)
+
+[node name="Tent5" type="Node" parent="." unique_id=1889590373]
+
+[node name="Hammer" parent="Tent5" unique_id=1583356587 instance=ExtResource("8_85g3d")]
+transform = Transform3D(-0.0006447275, -0.9999998, 0, 0.9999998, -0.0006447275, 0, 0, 0, 1, -468.8506, 1.4394615, -437.9684)
+
+[node name="Tent2" parent="Tent5" unique_id=807064527 instance=ExtResource("9_85g3d")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -476.37933, 3.8146973e-06, -433.35724)
+
+[node name="Tent6" type="Node" parent="." unique_id=426369467]
+
+[node name="Hammer" parent="Tent6" unique_id=1596469852 instance=ExtResource("8_85g3d")]
+transform = Transform3D(0.00028105566, 0.4359293, -0.89998084, 0.9999998, -0.0006447275, 0, -0.00058024237, -0.89998066, -0.4359294, 485.3017, 1.4394615, -371.5801)
+
+[node name="Tent2" parent="Tent6" unique_id=2112245074 instance=ExtResource("9_85g3d")]
+transform = Transform3D(-0.8718588, 0, -1.7999617, 0, 2, 0, 1.7999617, 0, -0.8718588, 484.43378, 3.8146973e-06, -380.366)
+
+[node name="Tent7" type="Node" parent="." unique_id=1947434057]
+
+[node name="Hammer" parent="Tent7" unique_id=1953846015 instance=ExtResource("8_85g3d")]
+transform = Transform3D(-7.850637e-05, -0.121766716, 0.9925587, 0.9999998, -0.0006447275, 0, 0.0006399299, 0.99255854, 0.12176674, -38.762688, 1.4394615, 449.50064)
+
+[node name="Tent2" parent="Tent7" unique_id=1816803126 instance=ExtResource("9_85g3d")]
+transform = Transform3D(0.24353348, 0, 1.9851174, 0, 2, 0, -1.9851174, 0, 0.24353348, -35.102577, 3.8146973e-06, 457.53485)
 
 [editable path="Abandoned Car/WreckedCar"]
 [editable path="Abandoned Car2/WreckedCar"]
