@@ -188,160 +188,106 @@ shape = SubResource("BoxShape3D_tbgi4")
 [node name="Vuoret" type="Node" parent="." unique_id=304297285]
 
 [node name="Vuori" parent="Vuoret" unique_id=51797997 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -1207.2355)
-
-[node name="Vuori2" parent="Vuoret" unique_id=20205238 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 821.3301, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -731.6572)
 
 [node name="Vuori5" parent="Vuoret" unique_id=1303653507 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.42459, 6.1035156e-05, -1207.2355)
-
-[node name="Vuori6" parent="Vuoret" unique_id=1451661264 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.7529644, 0, -0.65806127, 0, 1, 0, 0.65806127, 0, 0.7529644, 1009.8502, 6.1035156e-05, -1138.5051)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.42459, 6.1035156e-05, -731.6572)
 
 [node name="Vuori7" parent="Vuoret" unique_id=149753139 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6654663, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6654663, 6.1035156e-05, -731.6572)
 
 [node name="Vuori8" parent="Vuoret" unique_id=1786453341 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -612.1843, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -612.1843, 6.1035156e-05, -731.6572)
 
 [node name="Vuori9" parent="Vuoret" unique_id=1919868813 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.94043, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.94043, 6.1035156e-05, -731.6572)
 
 [node name="Vuori10" parent="Vuoret" unique_id=1120769342 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -731.6572)
 
 [node name="Vuori12" parent="Vuoret" unique_id=66580499 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -1207.2355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.56714, 6.1035156e-05, -731.6572)
 
 [node name="Vuori13" parent="Vuoret" unique_id=1501854886 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 616.31323, 6.1035156e-05, -1207.2355)
-
-[node name="Vuori14" parent="Vuoret" unique_id=1153711839 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -798.94543, 6.1035156e-05, -1207.2355)
-
-[node name="Vuori16" parent="Vuoret" unique_id=82364002 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.8863062, 0, 0.46309963, 0, 1, 0, -0.46309963, 0, 0.8863062, -990.19653, 6.1035156e-05, -1168.776)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 616.31323, 6.1035156e-05, -731.6572)
 
 [node name="Vuori17" parent="Vuoret" unique_id=1091447318 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -398.02637, 6.1035156e-05, -1207.2355)
-
-[node name="Vuori3" parent="Vuoret" unique_id=1574332107 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -442.84265, 6.1035156e-05, 1160.7609)
-
-[node name="Vuori4" parent="Vuoret" unique_id=1805609139 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -841.5645, 6.1035156e-05, 1166.4833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -398.02637, 6.1035156e-05, -731.6572)
 
 [node name="Vuori11" parent="Vuoret" unique_id=1137480460 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 190.08386, 6.1035156e-05, 1151.6774)
-
-[node name="Vuori15" parent="Vuoret" unique_id=1291629042 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.7623302, 0, 0.64718825, 0, 1, 0, -0.64718825, 0, -0.7623302, -1031.0515, 6.1035156e-05, 1100.4653)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 190.08386, -4.580429, 772.05273)
 
 [node name="Vuori18" parent="Vuoret" unique_id=2113636055 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -12.654343, 6.1035156e-05, 1154.5869)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -12.654343, -4.580429, 774.9623)
 
 [node name="Vuori19" parent="Vuoret" unique_id=416132584 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 591.80225, 6.1035156e-05, 1145.912)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 591.80225, -4.580429, 766.28735)
 
 [node name="Vuori20" parent="Vuoret" unique_id=559140580 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -214.23947, 6.1035156e-05, 1157.4801)
-
-[node name="Vuori21" parent="Vuoret" unique_id=1060155486 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -442.84265, 6.1035156e-05, 1160.7609)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -214.23947, -4.580429, 777.85547)
 
 [node name="Vuori22" parent="Vuoret" unique_id=193139767 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -442.84265, 6.1035156e-05, 1160.7609)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -442.84265, -4.580429, 781.1362)
 
 [node name="Vuori23" parent="Vuoret" unique_id=1410994112 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -636.5688, 6.1035156e-05, 1163.5413)
-
-[node name="Vuori24" parent="Vuoret" unique_id=1559883490 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 778.5441, 6.1035156e-05, 1143.2319)
-
-[node name="Vuori25" parent="Vuoret" unique_id=733030859 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.8795693, 0, -0.47577065, 0, 1, 0, 0.47577065, 0, -0.8795693, 969.22375, 6.1035156e-05, 1102.0319)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, -621.3834, -4.580429, 732.03516)
 
 [node name="Vuori26" parent="Vuoret" unique_id=2006017481 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 377.66632, 6.1035156e-05, 1148.9852)
+transform = Transform3D(-0.999897, 0, -0.014350248, 0, 1, 0, 0.014350248, 0, -0.999897, 377.66632, -4.580429, 769.3606)
 
 [node name="Vuori27" parent="Vuoret" unique_id=321293034 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1052.1548, 6.1035156e-05, -457.35062)
-
-[node name="Vuori28" parent="Vuoret" unique_id=2048933222 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1054.0498, 6.1035156e-05, -856.109)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -782.91364, 6.1035156e-05, -457.35062)
 
 [node name="Vuori29" parent="Vuoret" unique_id=1623947163 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1049.1467, 6.1035156e-05, 175.63394)
-
-[node name="Vuori30" parent="Vuoret" unique_id=1285062381 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.6544756, 0, 0.7560831, 0, 1, 0, -0.7560831, 0, 0.6544756, -986.2161, 6.1035156e-05, -1044.9536)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -779.9056, 6.1035156e-05, 175.63394)
 
 [node name="Vuori31" parent="Vuoret" unique_id=266503319 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1050.1102, 6.1035156e-05, -27.122864)
-
-[node name="Vuori32" parent="Vuoret" unique_id=1684070175 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1047.2374, 6.1035156e-05, 577.38916)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -780.8691, 6.1035156e-05, -27.122864)
 
 [node name="Vuori33" parent="Vuoret" unique_id=113013139 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1051.0684, 6.1035156e-05, -228.72647)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -781.8272, 6.1035156e-05, -228.72647)
 
 [node name="Vuori34" parent="Vuoret" unique_id=1805279014 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1052.1548, 6.1035156e-05, -457.35062)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -782.91364, 6.1035156e-05, -457.35062)
 
 [node name="Vuori35" parent="Vuoret" unique_id=438185210 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1052.1548, 6.1035156e-05, -457.35062)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -782.91364, 6.1035156e-05, -457.35062)
 
 [node name="Vuori36" parent="Vuoret" unique_id=788270966 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1053.0756, 6.1035156e-05, -651.09454)
-
-[node name="Vuori37" parent="Vuoret" unique_id=663053229 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1046.35, 6.1035156e-05, 764.14813)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -783.8344, 6.1035156e-05, -651.09454)
 
 [node name="Vuori38" parent="Vuoret" unique_id=309516401 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.46730632, 0, 0.8840955, 0, 1, 0, -0.8840955, 0, -0.46730632, -1006.982, 6.1035156e-05, 955.2144)
+transform = Transform3D(-0.46730632, 0, 0.8840955, 0, 1, 0, -0.8840955, 0, -0.46730632, -737.74084, -3.657837, 575.5898)
 
 [node name="Vuori39" parent="Vuoret" unique_id=38059516 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -1048.2552, 6.1035156e-05, 363.23358)
+transform = Transform3D(-0.004752185, 0, 0.9999887, 0, 1, 0, -0.9999887, 0, -0.004752185, -779.0141, 6.1035156e-05, 363.23358)
 
 [node name="Vuori40" parent="Vuoret" unique_id=1651603310 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1088.2181, 6.1035156e-05, 401.5219)
-
-[node name="Vuori41" parent="Vuoret" unique_id=2015717006 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1090.3125, 6.1035156e-05, 800.2793)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 798.463, 6.1035156e-05, 401.5219)
 
 [node name="Vuori42" parent="Vuoret" unique_id=278059911 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1084.8936, 6.1035156e-05, -231.46106)
-
-[node name="Vuori43" parent="Vuoret" unique_id=1249093073 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(-0.6540975, 0, -0.75641036, 0, 1, 0, 0.75641036, 0, -0.6540975, 1022.57336, 6.1035156e-05, 989.1578)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 795.1384, 6.1035156e-05, -231.46106)
 
 [node name="Vuori44" parent="Vuoret" unique_id=1724143822 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1085.9585, 6.1035156e-05, -28.704773)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 796.20337, 6.1035156e-05, -28.704773)
 
 [node name="Vuori45" parent="Vuoret" unique_id=1705160637 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1082.7833, 6.1035156e-05, -633.21533)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 793.0282, 6.1035156e-05, -633.21533)
 
 [node name="Vuori46" parent="Vuoret" unique_id=151925742 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1087.0173, 6.1035156e-05, 172.89833)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 797.2622, 6.1035156e-05, 172.89833)
 
 [node name="Vuori47" parent="Vuoret" unique_id=438020166 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1088.2181, 6.1035156e-05, 401.5219)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 798.463, 6.1035156e-05, 401.5219)
 
 [node name="Vuori48" parent="Vuoret" unique_id=2035916542 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1088.2181, 6.1035156e-05, 401.5219)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 798.463, 6.1035156e-05, 401.5219)
 
 [node name="Vuori49" parent="Vuoret" unique_id=1078933882 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1089.2358, 6.1035156e-05, 595.2653)
-
-[node name="Vuori50" parent="Vuoret" unique_id=406058406 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1081.8025, 6.1035156e-05, -819.9738)
-
-[node name="Vuori51" parent="Vuoret" unique_id=1226798212 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.4677484, 0, -0.88386166, 0, 1, 0, 0.88386166, 0, 0.4677484, 1042.3389, 6.1035156e-05, -1011.0204)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 745.54614, 6.1035156e-05, 595.2653)
 
 [node name="Vuori52" parent="Vuoret" unique_id=289157282 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 1083.9082, 6.1035156e-05, -419.06024)
+transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.0052522942, 794.1531, 6.1035156e-05, -419.06024)
 
 [node name="Wall" type="Node" parent="." unique_id=1166369006]
 
@@ -349,7 +295,7 @@ transform = Transform3D(0.0052522942, 0, -0.9999862, 0, 1, 0, 0.9999862, 0, 0.00
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.558098, 9.668705)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=1295980225]
-transform = Transform3D(1.6569358, 0, 0, 0, 49.206818, 0, 0, 0, 3648.303, 933.20044, -6.6401978, -60.50635)
+transform = Transform3D(1.6569358, 0, 0, 0, 49.206818, 0, 0, 0, 3648.303, 635.0311, -6.6401978, -60.50635)
 shape = SubResource("BoxShape3D_rw746")
 
 [node name="Wall2" type="Node" parent="." unique_id=659834830]
@@ -358,7 +304,7 @@ shape = SubResource("BoxShape3D_rw746")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.558098, 9.668705)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2/StaticBody3D" unique_id=335326508]
-transform = Transform3D(1.6569358, 0, 0, 0, 49.32164, 0, 0, 0, 3648.303, -945.76746, -6.6401978, -60.50635)
+transform = Transform3D(1.6569358, 0, 0, 0, 49.32164, 0, 0, 0, 3648.303, -625.7866, -6.6401978, -60.50635)
 shape = SubResource("BoxShape3D_rw746")
 
 [node name="Wall3" type="Node" parent="." unique_id=930677234]
@@ -367,7 +313,7 @@ shape = SubResource("BoxShape3D_rw746")
 transform = Transform3D(-0.002623718, 0, 0.99999654, 0, 1, 0, -0.99999654, 0, -0.002623718, 243.48398, 10.558098, 73.09674)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3/StaticBody3D" unique_id=789825942]
-transform = Transform3D(1.6569358, 0, 0, 0, 49.32164, 0, 0, 0, 3648.303, -945.76746, -6.6401978, -60.50635)
+transform = Transform3D(1.656936, 0, 0, 0, 49.32164, 0, 0, 0, 3648.3032, -533.1224, -6.6401978, -59.423706)
 shape = SubResource("BoxShape3D_rw746")
 
 [node name="Wall4" type="Node" parent="." unique_id=1950245937]
@@ -376,7 +322,7 @@ shape = SubResource("BoxShape3D_rw746")
 transform = Transform3D(-0.002623718, 0, 0.99999654, 0, 1, 0, -0.99999654, 0, -0.002623718, 243.48398, 10.558098, -2019.4443)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4/StaticBody3D" unique_id=553181033]
-transform = Transform3D(1.6569358, 0, 0, 0, 49.32164, 0, 0, 0, 3648.303, -945.76746, -6.6401978, -60.50635)
+transform = Transform3D(1.6569365, 0, 0, 0, 49.32164, 0, -4.656613e-10, 0, 3648.3037, -1422.1453, -6.6401978, -61.756256)
 shape = SubResource("BoxShape3D_rw746")
 
 [node name="Abandoned Car" type="Node" parent="." unique_id=1068448509]
@@ -390,10 +336,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 671.5025, 0, 240.56207)
 [node name="Abandoned Car2" type="Node" parent="." unique_id=2118435844]
 
 [node name="Gas Can" parent="Abandoned Car2" unique_id=1213661459 instance=ExtResource("6_o6xl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 673.3489, -2566.3018, 513.93555)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1430.4922, -2566.3018, 513.93555)
 
 [node name="WreckedCar" parent="Abandoned Car2" unique_id=1893000866 instance=ExtResource("8_tipki")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 671.5025, -2566.3086, 512.33594)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1432.3386, -2566.3086, 512.33594)
 
 [node name="Abandoned Car3" type="Node" parent="." unique_id=2116858796]
 
@@ -430,10 +376,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.12891, 0, 556.5436)
 [node name="Abandoned Car7" type="Node" parent="." unique_id=345778343]
 
 [node name="Gas Can" parent="Abandoned Car7" unique_id=1546191420 instance=ExtResource("6_o6xl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -402.91928, 0.0069411374, 816.5613)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -402.91928, 37.432602, 436.93665)
 
 [node name="WreckedCar" parent="Abandoned Car7" unique_id=1452138600 instance=ExtResource("8_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -404.76566, 0, 814.9617)
+
+[node name="car-wreck_d142692" parent="Abandoned Car7/WreckedCar" index="0" unique_id=622976969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03878784, 37.42566, -379.9024)
+
+[node name="CollisionShape3D" parent="Abandoned Car7/WreckedCar" index="1" unique_id=831290968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03741455, 38.21544, -379.89465)
 
 [node name="Abandoned Car8" type="Node" parent="." unique_id=1006459512]
 
@@ -486,10 +438,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.84265, 0, -462.35678)
 [node name="Abandoned Car14" type="Node" parent="." unique_id=1153576429]
 
 [node name="Gas Can" parent="Abandoned Car14" unique_id=457792566 instance=ExtResource("6_o6xl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -790.8412, 0.0069411374, 673.171)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -521.60004, 0.0069411374, 673.171)
 
 [node name="WreckedCar" parent="Abandoned Car14" unique_id=1728018450 instance=ExtResource("8_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -792.68756, 0, 671.5714)
+
+[node name="car-wreck_d142692" parent="Abandoned Car14/WreckedCar" index="0" unique_id=622976969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269.27997, 2.3841858e-07, -0.277771)
+
+[node name="CollisionShape3D" parent="Abandoned Car14/WreckedCar" index="1" unique_id=831290968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269.27856, 0.7897799, -0.27001953)
 
 [editable path="Abandoned Car/WreckedCar"]
 [editable path="Abandoned Car2/WreckedCar"]
