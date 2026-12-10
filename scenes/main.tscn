@@ -27,6 +27,27 @@ size = Vector3(30, 1, 30)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xa11k"]
 bg_color = Color(0, 0, 0, 1)
 
+[sub_resource type="GDScript" id="GDScript_o6xl0"]
+resource_name = "fps_counter.gd"
+script/source = "extends Label
+
+
+
+func _ready() -> void:
+	var timer := Timer.new()
+	timer.wait_time = 0.2
+	timer.timeout.connect(_update_text)
+	add_child(timer)
+	timer.start()
+	_update_text()
+
+
+func _update_text() -> void:
+	var fps := Engine.get_frames_per_second()
+	var ms := 1000.0 / maxf(float(fps), 1.0)
+	text = \"%d FPS  (%.1f ms)\" % [fps, ms]
+"
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_tbgi4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rw746"]
@@ -121,6 +142,16 @@ offset_bottom = 39.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "Speed: 0.0"
+
+[node name="FPSLabel" type="Label" parent="HUD" unique_id=17109792]
+offset_left = 16.0
+offset_top = 90.0
+offset_right = 95.0
+offset_bottom = 113.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "60 FPS"
+script = SubResource("GDScript_o6xl0")
 
 [node name="CrankDisplay" type="Control" parent="HUD" unique_id=1302034629]
 custom_minimum_size = Vector2(150, 140)
