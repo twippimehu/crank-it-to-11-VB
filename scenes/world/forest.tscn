@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dpqxy6r57uqut" path="res://scenes/world/Segment1.tscn" id="1_8jn3p"]
 [ext_resource type="PackedScene" uid="uid://s4vw5re1osuh" path="res://assets/utility-helicopter_a7a6c2.glb" id="3_bpy6v"]
+[ext_resource type="Script" uid="uid://e7wnb8a84b1f" path="res://scripts/grass_field.gd" id="3_tvyim"]
+[ext_resource type="PackedScene" uid="uid://dsde43x0trbbj" path="res://assets/grass/grass_meadow_01.tscn" id="4_uuut2"]
+[ext_resource type="PackedScene" uid="uid://caii2uu5q52hj" path="res://assets/grass/grass_meadow_02.tscn" id="5_1da0x"]
+[ext_resource type="PackedScene" uid="uid://cbgf33rj5inh0" path="res://assets/grass/grass_meadow_03.tscn" id="6_bowih"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_tbgi4"]
 
@@ -186,5 +190,13 @@ transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.965
 visible = false
 size = Vector3(4, 0.5, 8)
 material = SubResource("StandardMaterial3D_k440o")
+
+[node name="Grass" type="Node3D" parent="." unique_id=358714851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 726.785, 0.08988571, 923.908)
+script = ExtResource("3_tvyim")
+grass_scenes = Array[PackedScene]([ExtResource("4_uuut2"), ExtResource("5_1da0x"), ExtResource("6_bowih")])
+density = 20.0
+area_size = Vector2(40, 40)
+snap_to_ground = true
 
 [editable path="utility-helicopter_a7a6c22"]

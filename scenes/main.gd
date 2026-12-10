@@ -6,7 +6,7 @@ extends Node3D
 @export var crank_display: CrankDisplay
 
 @export_group("Reveal")
-@export var forest_fog_density := 0.008    # thick haze hides the mountain
+@export var forest_fog_density := 0.03    # thick haze hides the mountain
 @export var reveal_fog_density := 0.001    # haze thins so the mountain appears
 @export var turn_duration := 2.5           # seconds to turn toward the mountain
 @export var fog_lift_duration := 5.0       # seconds for the fog to clear
