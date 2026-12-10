@@ -72,9 +72,9 @@ data = PackedVector3Array(1.612, 0.44, -2.0379999, 1.648, 0.44, -1.762, 1.648, 0
 transform = Transform3D(-0.97996414, -0.19689739, -0.030027939, -0.019053603, -0.057396043, 0.99816966, -0.19826046, 0.97874266, 0.05249446, 0, 317.35138, 0)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=991563275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.00296, -0.5, 9.4071045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
-size = Vector3(2114.7883, 1, 2401.5308)
+size = Vector3(1500, 1, 1500)
 material = SubResource("StandardMaterial3D_tvyim")
 
 [node name="Segment1" parent="." unique_id=920083406 instance=ExtResource("1_8jn3p")]
@@ -104,7 +104,7 @@ size = Vector3(4, 1, 4)
 material = SubResource("StandardMaterial3D_8jn3p")
 
 [node name="utility-helicopter_a7a6c22" parent="." unique_id=894916684 instance=ExtResource("3_bpy6v")]
-transform = Transform3D(-1.9264379, -0.51231956, 0.16237986, -0.53442764, 1.8899804, -0.37731016, -0.056795664, -0.40682238, -1.9573635, 721.6016, -0.091433525, 945.495)
+transform = Transform3D(-1.9264379, -0.51231956, 0.16237986, -0.53442764, 1.8899804, -0.37731016, -0.056795664, -0.40682238, -1.9573635, 15.306763, -0.091433525, 44.01068)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/fuselage" parent_id_path=PackedInt32Array(894916684, 260612225) index="0" unique_id=1019061634]
 
@@ -180,10 +180,6 @@ visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/lamps/StaticBody3D" unique_id=1577799230]
 shape = SubResource("ConcavePolygonShape3D_5lvrk")
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1095037059]
-transform = Transform3D(-0.051334303, -0.22583397, -0.97281235, -0.29117736, 0.93515867, -0.20172772, 0.95529085, 0.27290535, -0.11376346, 673.36725, 3.536296, 950.3606)
-light_energy = 0.104
 
 [node name="Ramp" type="CSGBox3D" parent="." unique_id=1695589984]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 14.829008, 1.5155191, -11.149847)
