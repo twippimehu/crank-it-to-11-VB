@@ -4,14 +4,15 @@
 [ext_resource type="Script" uid="uid://b38ujxokdh8et" path="res://assets/gas_can_.gd" id="2_4r0li"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pqw7v"]
-size = Vector3(0.96728516, 0.6393738, 0.8501053)
+size = Vector3(1.8438644, 2.647047, 2.2613544)
 
 [node name="Gas Can" type="RigidBody3D" unique_id=1213661459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.20206708)
 script = ExtResource("2_4r0li")
 
 [node name="Root Scene" parent="." unique_id=765645030 instance=ExtResource("1_0r51m")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.26592398, -1.1920929e-07, -0.28294683)
+transform = Transform3D(0.3, 0, 0, 0, 0.306, 0, 0, 0, 0.275, -0.29235908, -1.1920929e-07, -0.28294683)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=682870520]
-transform = Transform3D(1.4635165, 0, 0, 0, 2.8465936, 0, 0, 0, 0.55618644, -0.24897736, 0.9474778, -0.27314416)
+transform = Transform3D(0.3, 0, 0, 0, 0.29585505, 0, 0, 0, 0.077, -0.2799947, 0.38672647, -0.28207836)
 shape = SubResource("BoxShape3D_pqw7v")

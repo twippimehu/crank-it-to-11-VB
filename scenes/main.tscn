@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cw61lvrkddmn1" path="res://assets/Vuori.glb" id="5_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://dsnfj23vaxafq" path="res://assets/Gas Can .glb" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://c8m3nabwf0kgx" path="res://gas_can.tscn" id="6_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://c5rbdo3hmojjn" path="res://wrecked_car.tscn" id="8_tipki"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ig7tw"]
 
@@ -184,12 +184,6 @@ shape = SubResource("BoxShape3D_tbgi4")
 
 [node name="West" type="CollisionShape3D" parent="MapBoundaries" unique_id=358322666]
 shape = SubResource("BoxShape3D_tbgi4")
-
-[node name="Root Scene" parent="MapBoundaries" unique_id=765645030 instance=ExtResource("5_tefeu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 630.92706, 0.003470509, 868.05774)
-
-[node name="Gas Can" parent="MapBoundaries" unique_id=498367691 instance=ExtResource("6_o6xl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 604.53174, 0.0069411374, 884.64197)
 
 [node name="Vuoret" type="Node" parent="." unique_id=304297285]
 
@@ -384,3 +378,130 @@ transform = Transform3D(-0.002623718, 0, 0.99999654, 0, 1, 0, -0.99999654, 0, -0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4/StaticBody3D" unique_id=553181033]
 transform = Transform3D(1.6569358, 0, 0, 0, 49.32164, 0, 0, 0, 3648.303, -945.76746, -6.6401978, -60.50635)
 shape = SubResource("BoxShape3D_rw746")
+
+[node name="Abandoned Car" type="Node" parent="." unique_id=1068448509]
+
+[node name="Gas Can" parent="Abandoned Car" unique_id=498367691 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 673.3489, 0.0069411374, 242.16168)
+
+[node name="WreckedCar" parent="Abandoned Car" unique_id=1441840580 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 671.5025, 0, 240.56207)
+
+[node name="Abandoned Car2" type="Node" parent="." unique_id=2118435844]
+
+[node name="Gas Can" parent="Abandoned Car2" unique_id=1213661459 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 673.3489, -2566.3018, 513.93555)
+
+[node name="WreckedCar" parent="Abandoned Car2" unique_id=1893000866 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 671.5025, -2566.3086, 512.33594)
+
+[node name="Abandoned Car3" type="Node" parent="." unique_id=2116858796]
+
+[node name="Gas Can" parent="Abandoned Car3" unique_id=517030621 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 488.92297, 0.0069411374, -677.6889)
+
+[node name="WreckedCar" parent="Abandoned Car3" unique_id=1729975966 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 487.0766, 0, -679.2885)
+
+[node name="Abandoned Car4" type="Node" parent="." unique_id=1485054035]
+
+[node name="Gas Can" parent="Abandoned Car4" unique_id=225199931 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514.25354, 0.0069411374, -99.229706)
+
+[node name="WreckedCar" parent="Abandoned Car4" unique_id=1483584467 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -516.0999, 0, -100.829315)
+
+[node name="Abandoned Car5" type="Node" parent="." unique_id=1780077636]
+
+[node name="Gas Can" parent="Abandoned Car5" unique_id=2097545324 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -435.13232, 0.0069411374, 493.36374)
+
+[node name="WreckedCar" parent="Abandoned Car5" unique_id=330793327 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -436.9787, 0, 491.76413)
+
+[node name="Abandoned Car6" type="Node" parent="." unique_id=1926891125]
+
+[node name="Gas Can" parent="Abandoned Car6" unique_id=1095701192 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.97528, 0.0069411374, 558.1432)
+
+[node name="WreckedCar" parent="Abandoned Car6" unique_id=530582239 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.12891, 0, 556.5436)
+
+[node name="Abandoned Car7" type="Node" parent="." unique_id=345778343]
+
+[node name="Gas Can" parent="Abandoned Car7" unique_id=1546191420 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -402.91928, 0.0069411374, 816.5613)
+
+[node name="WreckedCar" parent="Abandoned Car7" unique_id=1452138600 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -404.76566, 0, 814.9617)
+
+[node name="Abandoned Car8" type="Node" parent="." unique_id=1006459512]
+
+[node name="Gas Can" parent="Abandoned Car8" unique_id=1011895546 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -712.5161, 0.0069411374, -726.64465)
+
+[node name="WreckedCar" parent="Abandoned Car8" unique_id=1289459700 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -714.3625, 0, -728.24426)
+
+[node name="Abandoned Car9" type="Node" parent="." unique_id=1650096304]
+
+[node name="Gas Can" parent="Abandoned Car9" unique_id=1707877239 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 498.30347, 0.0069411374, 691.47986)
+
+[node name="WreckedCar" parent="Abandoned Car9" unique_id=2062645916 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 496.4571, 0, 689.88025)
+
+[node name="Abandoned Car10" type="Node" parent="." unique_id=2100973364]
+
+[node name="Gas Can" parent="Abandoned Car10" unique_id=796174313 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.265503, 0.0069411374, -891.5067)
+
+[node name="WreckedCar" parent="Abandoned Car10" unique_id=451816675 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.111877, 0, -893.1063)
+
+[node name="Abandoned Car11" type="Node" parent="." unique_id=1522997109]
+
+[node name="Gas Can" parent="Abandoned Car11" unique_id=70164543 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 266.32672, 0.0069411374, -252.53949)
+
+[node name="WreckedCar" parent="Abandoned Car11" unique_id=1263747732 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.48035, 0, -254.1391)
+
+[node name="Abandoned Car12" type="Node" parent="." unique_id=40145791]
+
+[node name="Gas Can" parent="Abandoned Car12" unique_id=150567054 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -729.1688, 0.0069411374, 160.18396)
+
+[node name="WreckedCar" parent="Abandoned Car12" unique_id=1974025932 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -731.0152, 0, 158.58435)
+
+[node name="Abandoned Car13" type="Node" parent="." unique_id=316907850]
+
+[node name="Gas Can" parent="Abandoned Car13" unique_id=1175433249 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332.99628, 0.0069411374, -460.75717)
+
+[node name="WreckedCar" parent="Abandoned Car13" unique_id=770560089 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.84265, 0, -462.35678)
+
+[node name="Abandoned Car14" type="Node" parent="." unique_id=1153576429]
+
+[node name="Gas Can" parent="Abandoned Car14" unique_id=457792566 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -790.8412, 0.0069411374, 673.171)
+
+[node name="WreckedCar" parent="Abandoned Car14" unique_id=1728018450 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -792.68756, 0, 671.5714)
+
+[editable path="Abandoned Car/WreckedCar"]
+[editable path="Abandoned Car2/WreckedCar"]
+[editable path="Abandoned Car3/WreckedCar"]
+[editable path="Abandoned Car4/WreckedCar"]
+[editable path="Abandoned Car5/WreckedCar"]
+[editable path="Abandoned Car6/WreckedCar"]
+[editable path="Abandoned Car7/WreckedCar"]
+[editable path="Abandoned Car8/WreckedCar"]
+[editable path="Abandoned Car9/WreckedCar"]
+[editable path="Abandoned Car10/WreckedCar"]
+[editable path="Abandoned Car11/WreckedCar"]
+[editable path="Abandoned Car12/WreckedCar"]
+[editable path="Abandoned Car13/WreckedCar"]
+[editable path="Abandoned Car14/WreckedCar"]
