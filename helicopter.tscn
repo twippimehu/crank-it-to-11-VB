@@ -70,7 +70,9 @@ shape = SubResource("ConcavePolygonShape3D_ak3xl")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/rotor/StaticBody3D" unique_id=1363891714]
 shape = SubResource("ConcavePolygonShape3D_ldnm7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor" parent_id_path=PackedInt32Array(894916684, 262587032) index="0" unique_id=570820766]
+[node name="main_rotor" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2" parent_id_path=PackedInt32Array(894916684, 203357746) index="5" unique_id=262587032 groups=["repairable_rotor"]]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor" index="0" unique_id=570820766]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="utility-helicopter_a7a6c22/utility-helicopter_a7a6c2/main_rotor/StaticBody3D" unique_id=2108036357]
 shape = SubResource("ConcavePolygonShape3D_r3erv")
@@ -118,7 +120,7 @@ shape = SubResource("ConcavePolygonShape3D_r8kyb")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.3333334, 0.25000033)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=947957917]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 41, 0, 5)
+transform = Transform3D(0.0617475, -0.29445696, 0.95366794, 0.019025475, 0.95566475, 0.29384163, -0.99791056, 0, 0.06461209, 41, 14.219831, 5)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=1017980517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 33, 0)
