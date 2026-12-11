@@ -12,13 +12,14 @@ signal finished
 @export var lines: PackedStringArray = PackedStringArray([
 	\"...\",
 	\"... where am I?\",
-	\"Grass. Trees. Fog. This is not the runway.\",
+	\"Grass, Trees, and heavy Fog ... \",
+	\"Oh nah this is not the runway\",
 	\"My head hurts. The helicopter...\",
-	\"It is on its side. The rotor is broken.\",
+	\"It's destroyed. Even the rotor is broken.\",
 	\"No radio. No signal.\",
-	\"I am alone in this forest.\",
-	\"If I want to get out of here, I must fix the helicopter.\",
-	\"Fuel. Tools. Parts. I have to look around.\",
+	\"I think I'm alone in this forest.\",
+	\"If I want to get out of here, I have to fix the helicopter\",
+	\"I need fuel and parts. I have to search the forest\",
 ])
 # secs per line when you dont press a key. 0 means wait for a key
 @export var auto_advance_seconds := 0.0
