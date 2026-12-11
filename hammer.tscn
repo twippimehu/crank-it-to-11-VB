@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwlyk7vvj4c7g"]
 
-[ext_resource type="Script" uid="uid://c4c3ahkkb57k" path="res://hammer.gd" id="1_7mb5m"]
+[ext_resource type="Script" uid="uid://b1hkvqfrwjqf0" path="res://scripts/pickup_item.gd" id="1_7mb5m"]
 [ext_resource type="PackedScene" uid="uid://mxg7wad1gau1" path="res://assets/Hammer by Pichuliru - OVlrtGkzMd.glb" id="2_3n4lx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pqw7v"]
@@ -10,6 +10,7 @@ height = 1.6503906
 [node name="Hammer" type="RigidBody3D" unique_id=67406521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17982304, 0, -0.85828125)
 script = ExtResource("1_7mb5m")
+item_name = "Hammer"
 
 [node name="Root Scene" parent="." unique_id=135580688 instance=ExtResource("2_3n4lx")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.21701765, 1.1397336, 0.701396)
