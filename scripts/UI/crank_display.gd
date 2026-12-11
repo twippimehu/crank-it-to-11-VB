@@ -7,7 +7,7 @@ signal hour_changed(hour: int)
 signal night_over
 
 @export_group("Clock")
-@export var seconds_per_hour := 5.0
+@export var seconds_per_hour := 150.0
 @export var start_hour := 1
 @export var last_hour := 11
 @export var wait_for_intro := true
