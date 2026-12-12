@@ -32,6 +32,7 @@ signal night_over
 ])
 @export var note_hold := 4.0
 @export var note_fade := 0.4
+@export var note_font: Font
 
 @export_group("Look")
 @export var flash_alpha := 1.0
@@ -205,6 +206,8 @@ func _add_note(holder: Node, rect: ColorRect) -> void:
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if note_font != null:
+		label.add_theme_font_override("font", note_font)
 	label.add_theme_font_size_override("font_size", note_font_size)
 	label.add_theme_color_override("font_color", Color(0.92, 0.90, 0.82, 1.0))
 	rect.add_child(label)

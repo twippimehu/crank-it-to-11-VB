@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cw61lvrkddmn1" path="res://assets/Vuori.glb" id="5_tbgi4"]
+[ext_resource type="FontFile" uid="uid://b6vtxuk76jgfy" path="res://fonts/SpecialElite-Regular.ttf" id="6_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://c8m3nabwf0kgx" path="res://gas_can.tscn" id="6_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dwlyk7vvj4c7g" path="res://hammer.tscn" id="8_85g3d"]
 [ext_resource type="PackedScene" uid="uid://c5rbdo3hmojjn" path="res://wrecked_car.tscn" id="8_tipki"]
@@ -174,6 +175,7 @@ offset_right = -24.0
 offset_bottom = 164.0
 grow_horizontal = 0
 script = ExtResource("4_o6xl0")
+note_font = ExtResource("6_eb6dy")
 
 [node name="Title" type="Label" parent="HUD/CrankDisplay" unique_id=2098575520]
 texture_filter = 1
