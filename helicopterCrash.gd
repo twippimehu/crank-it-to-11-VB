@@ -75,8 +75,10 @@ func repair_rotor():
 
 	body.rotation_degrees.z = 0
 	body.rotation_degrees.x = 0
-	body.position.y += 1.5
-
+	body.position.y += 1.2
+	main_blade.rotation_degrees.z = 0
+	main_blade.position.x = 0
+	main_blade.position.z = -0.3
 	tail.rotation_degrees.x = 0
 
 	rotor_repaired = true
