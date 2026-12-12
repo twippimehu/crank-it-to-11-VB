@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byvyf88ng1ha" path="res://main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://b54ry74u3f5jq" path="res://scripts/menu_background.png" id="2_7vrkn"]
+[ext_resource type="FontFile" uid="uid://ciu2lp1kfp00m" path="res://fonts/BebasNeue-Regular.ttf" id="3_fu7sn"]
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 content_margin_left = 12.0
@@ -113,11 +114,11 @@ alignment = 1
 [node name="Title" type="Label" parent="Margin/Column" unique_id=1918804625]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_colors/font_color = Color(0.94, 0.9, 0.81, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 62
-text = "JACK THE PILOT"
+theme_override_colors/font_color = Color(0.21775272, 0.64606756, 0.9357424, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 76
+text = "Cold Engine"
 
 [node name="Subtitle" type="Label" parent="Margin/Column" unique_id=978404250]
 layout_mode = 2

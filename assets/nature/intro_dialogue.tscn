@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bkeq5xr6iyhk4"]
 
+[ext_resource type="FontFile" uid="uid://b6vtxuk76jgfy" path="res://fonts/SpecialElite-Regular.ttf" id="1_yu5h7"]
+
 [sub_resource type="GDScript" id="GDScript_4gob1"]
 resource_name = "intro_dialogue.gd"
 script/source = "extends CanvasLayer
@@ -7,6 +9,7 @@ script/source = "extends CanvasLayer
 # intro thoughts for jack with a wake up effect
 
 signal finished
+@export var text_font: Font
 
 @export_group(\"Lines\")
 @export var lines: PackedStringArray = PackedStringArray([
@@ -142,6 +145,9 @@ func _build_ui() -> void:
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if text_font != null:
+		_label.add_theme_font_override(\"font\", text_font)
+	_label.add_theme_font_override(\"font\", text_font)
 	_label.add_theme_font_size_override(\"font_size\", font_size)
 	_label.add_theme_color_override(\"font_color\", text_color)
 	_label.add_theme_color_override(\"font_outline_color\", Color(0, 0, 0, 1))
@@ -275,3 +281,4 @@ func _set_player_controls(enabled: bool, player: Node) -> void:
 [node name="IntroDialogue" type="CanvasLayer" unique_id=2067638216]
 layer = 10
 script = SubResource("GDScript_4gob1")
+text_font = ExtResource("1_yu5h7")
