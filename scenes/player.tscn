@@ -33,6 +33,7 @@ tilt_smoothing = null
 shape = SubResource("CapsuleShape3D_xa11k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1017211396]
+visible = false
 mesh = SubResource("CapsuleMesh_xa11k")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1650011491]
