@@ -10,19 +10,26 @@ extends Node3D
 @export var ambience_path := "res://music/forest_ambience.mp3"
 @export var ambience_db := -18.0
 
-
 @export_group("Fog")
-@export var fog_density := 0.008    
+@export var fog_density := 0.008
 
+@export_group("Harder every hour")
+@export var fog_at_last_hour := 0.040
+@export var music_db_at_last_hour := -6.0
+@export var pitch_at_last_hour := 0.86
+@export var ambience_db_at_last_hour := -8.0
+
+var _music: AudioStreamPlayer
+var _ambience: AudioStreamPlayer
 var _music_offset_db := 0.0
 var _forest_offset_db := 0.0
+
 
 func _ready() -> void:
 	var env := world_environment.environment
 	env.fog_enabled = true
 	env.fog_density = fog_density
-	
-	# use the choices from the main menu
+
 	_music_offset_db = Settings.music_offset_db()
 	_forest_offset_db = Settings.forest_offset_db()
 	if Settings.track_path() != "":
@@ -31,18 +38,34 @@ func _ready() -> void:
 
 	crank_display.set_level(1, false)
 
-	_play_loop(music_path, music_db + _music_offset_db)
-	_play_loop(ambience_path, ambience_db + _forest_offset_db)
+	_music = _play_loop(music_path, music_db + _music_offset_db)
+	_ambience = _play_loop(ambience_path, ambience_db + _forest_offset_db)
 
-func _play_loop(path: String, volume_db: float) -> void:
+	crank_display.hour_changed.connect(_on_hour_changed)
+
+
+func _play_loop(path: String, volume_db: float) -> AudioStreamPlayer:
 	if not ResourceLoader.exists(path):
-		return
+		return null
 	var stream: AudioStream = load(path)
 	if stream == null:
-		return
+		return null
 	stream.set("loop", true)
 	var audio := AudioStreamPlayer.new()
 	audio.stream = stream
 	audio.volume_db = volume_db
 	add_child(audio)
 	audio.play()
+	return audio
+
+
+func _on_hour_changed(hour: int) -> void:
+	var nights := maxi(crank_display.last_hour - 1, 1)
+	var t := clampf(float(hour - 1) / float(nights), 0.0, 1.0)
+	var env := world_environment.environment
+	env.fog_density = lerpf(fog_density, fog_at_last_hour, t)
+	if _music != null:
+		_music.volume_db = lerpf(music_db, music_db_at_last_hour, t) + _music_offset_db
+		_music.pitch_scale = lerpf(1.0, pitch_at_last_hour, t)
+	if _ambience != null:
+		_ambience.volume_db = lerpf(ambience_db, ambience_db_at_last_hour, t) + _forest_offset_db
