@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cye1hb4spkgi6"
-path.s3tc="res://.godot/imported/art_the_clown_1.png-3a9845468e74d4e3502e8143d4b0a401.s3tc.ctex"
+uid="uid://bdcmxc0yx1vor"
+path.s3tc="res://.godot/imported/art_clown_optimized_4.jpg-af44a943db10f438fc64dfd68fc8b588.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "17132f4226c9ccbf067c252b501e69b6"
+"md5": "18e9ef312eafc9862c4e6626821eb8ed"
 }
 
 [deps]
 
-source_file="res://assets/art_the_clown_1.png"
-dest_files=["res://.godot/imported/art_the_clown_1.png-3a9845468e74d4e3502e8143d4b0a401.s3tc.ctex"]
+source_file="res://assets/art_clown_optimized_4.jpg"
+dest_files=["res://.godot/imported/art_clown_optimized_4.jpg-af44a943db10f438fc64dfd68fc8b588.s3tc.ctex"]
 
 [params]
 
@@ -29,8 +29,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=8
-roughness/src_normal="res://assets/art_the_clown_2.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxeet87gu8k3w"
-path="res://.godot/imported/art_the_clown.glb-bac08ea02626d147cef08deb8e4a1165.scn"
+uid="uid://bxela564m32i3"
+path="res://.godot/imported/art_clown_optimized.glb-331613286f63f6c02c53073f206f63f2.scn"
 
 [deps]
 
-source_file="res://assets/art_the_clown.glb"
-dest_files=["res://.godot/imported/art_the_clown.glb-bac08ea02626d147cef08deb8e4a1165.scn"]
+source_file="res://assets/art_clown_optimized.glb"
+dest_files=["res://.godot/imported/art_clown_optimized.glb-331613286f63f6c02c53073f206f63f2.scn"]
 
 [params]
 

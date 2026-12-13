@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cns4q8bsnilks"
-path.s3tc="res://.godot/imported/art_the_clown_3.jpg-3d5cc5e3d5dbf48ee2b1b5b866855400.s3tc.ctex"
+uid="uid://bgs8avqyihcvx"
+path.s3tc="res://.godot/imported/art_clown_optimized_0.jpg-cb83db448c316e4b0baf014fa883a558.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ff12108d97cdad087c38ee5ffe8cf7b0"
+"md5": "78e4a61f00e68990a623e53351a3ca0c"
 }
 
 [deps]
 
-source_file="res://assets/art_the_clown_3.jpg"
-dest_files=["res://.godot/imported/art_the_clown_3.jpg-3d5cc5e3d5dbf48ee2b1b5b866855400.s3tc.ctex"]
+source_file="res://assets/art_clown_optimized_0.jpg"
+dest_files=["res://.godot/imported/art_clown_optimized_0.jpg-cb83db448c316e4b0baf014fa883a558.s3tc.ctex"]
 
 [params]
 
