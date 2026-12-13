@@ -13,6 +13,20 @@ signal night_failed
 @export var repair_seconds := 4.0
 @export var pickup_cue_range := 6.0
 
+
+@export_group("Sound")
+@export var sound_on := true
+@export var wind_volume_db := -32.0
+@export var rotor_volume_db := -16.0
+@export var fx_volume_db := -6.0
+@export var hit_volume_db := 0.0
+@export var hammer_sound: AudioStream
+@export var reveal_hold := 2.0
+@export var gas_cue_seconds := 7.0
+@export var rotor_near := 4.0
+@export var rotor_far := 30.0
+@export var start_volume_db := -22.0
+
 var rotor_fixed := false
 var fuel_added := false
 var ended := false
@@ -34,6 +48,20 @@ var _cue_box: VBoxContainer
 var _cue: Label
 var _bar: ProgressBar
 var _end_ready := false
+var _snd_wind: AudioStreamPlayer
+var _snd_rotor: AudioStreamPlayer
+var _snd_fx: AudioStreamPlayer
+var _snd_hit: AudioStreamPlayer
+var _snd_start: AudioStreamPlayer
+var _hammer_stream: AudioStream
+var _gas_stream: AudioStream
+var _start_stream: AudioStream
+var _hit_clock := 0.0
+var _was_repairing := false
+var _blackout := false
+var _gas_cue_locked := false
+var _gas_cue_done := false
+
 
 
 func _ready() -> void:
@@ -45,6 +73,7 @@ func _ready() -> void:
 		_crank = _scene.find_child("CrankDisplay", true, false)
 	_player = get_tree().get_first_node_in_group("player")
 	_make_ui()
+	_make_sound()
 	print("TASK MANAGER: helicopter ", helicopter, " player ", _player)
 	if _crank != null and _crank.has_signal("night_over"):
 		_crank.connect("night_over", _on_night_over)
@@ -52,7 +81,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if ended:
+	if ended or _blackout:
 		return
 	if not _started:
 		_intro_wait += delta
@@ -64,6 +93,7 @@ func _process(delta: float) -> void:
 		if "rotor_repaired" in helicopter and bool(helicopter.get("rotor_repaired")):
 			on_rotor_fixed()
 	_update_cues()
+	_update_rotor_volume()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -104,6 +134,11 @@ func try_use() -> void:
 func _update_cues() -> void:
 	if _cue == null:
 		return
+	if _gas_cue_locked:
+		return
+	if _gas_cue_locked:
+		_hide_cue()
+		return
 	if _player == null:
 		_player = get_tree().get_first_node_in_group("player")
 	if _player == null:
@@ -137,7 +172,10 @@ func _update_cues() -> void:
 		return
 	if not fuel_added:
 		if _held_fuel_can() == null:
-			_show_cue("Find the gas can and pick it up with E.", false)
+			if _gas_cue_done:
+				_hide_cue()
+			else:
+				_show_cue("Find the gas can and pick it up with E.", false)
 		elif near <= interact_range + 3.0:
 			_show_cue("Press F to fill the tank.", false)
 		else:
@@ -260,6 +298,7 @@ func _holds_item(word: String) -> bool:
 
 
 func _use_fuel(can: Node) -> void:
+	_play_fx(_gas_stream)
 	if "is_held" in can:
 		can.set("is_held", false)
 	var body := can as RigidBody3D
@@ -274,21 +313,52 @@ func on_rotor_fixed() -> void:
 		return
 	rotor_fixed = true
 	print("TASK MANAGER: rotor is fixed")
-	_bar.visible = false
+	_play_start()
+	_start_rotor_later(2.4)
+	_gas_cue_locked = true
+	if _black != null:
+		_black.modulate.a = 1.0
+	_blackout_reveal()
+
+
+func _blackout_reveal() -> void:
+	_blackout = true
+	if _bar != null:
+		_bar.visible = false
+	if _cue_box != null:
+		_cue_box.visible = false
+	_hide_hint()
+	await get_tree().create_timer(reveal_hold).timeout
+	if _black != null and is_instance_valid(_black):
+		var t := create_tween()
+		t.tween_property(_black, "modulate:a", 0.0, 0.8)
+		await t.finished
+	_blackout = false
+	if ended:
+		return
 	_show_hint("The rotor is fixed.", 3.0)
 	if fuel_added:
 		_set_task("Press F to get in the helicopter and fly away.")
 	else:
 		_set_task("Fill the tank. Find the gas can.")
+	await get_tree().create_timer(3.7).timeout
+	_gas_cue_locked = false
+	await get_tree().create_timer(gas_cue_seconds).timeout
+	_fade_gas_cue()
 
 
 func escape() -> void:
 	if ended:
 		return
 	ended = true
+	_blackout = false
 	escaped.emit()
 	_stop_playing()
 	_hide_hint()
+	if _snd_rotor != null and sound_on:
+		_snd_rotor.volume_db = rotor_volume_db + 6.0
+		if not _snd_rotor.playing:
+			_snd_rotor.play()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if helicopter != null:
 		var lift := create_tween()
@@ -510,3 +580,221 @@ func _hide_hint() -> void:
 	if _hint_tween != null and _hint_tween.is_valid():
 		_hint_tween.kill()
 	_hint.modulate.a = 0.0
+
+
+
+func _make_sound() -> void:
+	if not sound_on:
+		return
+	_snd_wind = AudioStreamPlayer.new()
+	_snd_wind.name = "Wind"
+	_snd_wind.stream = _make_wind()
+	_snd_wind.volume_db = wind_volume_db
+	add_child(_snd_wind)
+	_snd_wind.play()
+
+	_snd_rotor = AudioStreamPlayer.new()
+	_snd_rotor.name = "Rotor"
+	_snd_rotor.stream = _make_rotor_loop()
+	_snd_rotor.volume_db = rotor_volume_db
+	add_child(_snd_rotor)
+
+	_snd_fx = AudioStreamPlayer.new()
+	_snd_fx.name = "Fx"
+	_snd_fx.volume_db = fx_volume_db
+	add_child(_snd_fx)
+	_snd_hit = AudioStreamPlayer.new()
+	_snd_hit.name = "Hit"
+	_snd_hit.volume_db = hit_volume_db
+	add_child(_snd_hit)
+	_snd_start = AudioStreamPlayer.new()
+	_snd_start.name = "Start"
+	_snd_start.volume_db = start_volume_db
+	add_child(_snd_start)
+
+	_hammer_stream = _make_hammer()
+	if hammer_sound != null and hammer_sound.get_length() > 0.05:
+		_hammer_stream = hammer_sound
+	print("HAMMER SOUND LENGTH ", _hammer_stream.get_length())
+
+func _play_fx(stream: AudioStream) -> void:
+	if not sound_on or _snd_fx == null or stream == null:
+		return
+	_snd_fx.stream = stream
+	_snd_fx.play()
+
+func _play_hit() -> void:
+	if not sound_on or _snd_hit == null or _hammer_stream == null:
+		return
+	_snd_hit.stream = _hammer_stream
+	_snd_hit.play()
+	
+func _play_start() -> void:
+	if not sound_on or _snd_start == null or _start_stream == null:
+		return
+	_snd_start.stream = _start_stream
+	_snd_start.play()
+
+
+func _update_rotor_volume() -> void:
+	if not sound_on or _snd_rotor == null or helicopter == null:
+		return
+	if _player == null:
+		_player = get_tree().get_first_node_in_group("player")
+	if _player == null:
+		return
+	var d := helicopter.global_position.distance_to(_player.global_position)
+	var t := clampf(1.0 - (d - rotor_near) / maxf(rotor_far - rotor_near, 0.1), 0.0, 1.0)
+	if t <= 0.0:
+		_snd_rotor.volume_db = -80.0
+	else:
+		_snd_rotor.volume_db = rotor_volume_db + linear_to_db(t)
+
+
+func _fade_gas_cue() -> void:
+	if _cue_box == null or _cue == null or not _cue_box.visible:
+		return
+	if _cue.text != "Find the gas can and pick it up with E.":
+		return
+	_gas_cue_locked = true
+	var t := create_tween()
+	t.tween_property(_cue, "modulate:a", 0.0, 0.8)
+	await t.finished
+	_gas_cue_done = true
+	_gas_cue_locked = false
+	if _cue_box != null:
+		_cue_box.visible = false
+	_cue.modulate.a = 1.0
+	
+
+func _start_rotor_later(wait: float) -> void:
+	if not sound_on or _snd_rotor == null:
+		return
+	await get_tree().create_timer(wait).timeout
+	if _snd_rotor != null and is_instance_valid(_snd_rotor):
+		_snd_rotor.play()
+
+
+func _update_repair_sound() -> void:
+	if not sound_on or rotor_fixed:
+		_was_repairing = false
+		return
+	var node := _progress_node()
+	var repairing := false
+	if node != null and Input.is_action_pressed("Tool"):
+		repairing = float(node.get("repair_timer")) > 0.0
+	if repairing and not _was_repairing:
+		_hit_clock = 0.0
+		_play_hit()
+	elif repairing:
+		_hit_clock += get_process_delta_time()
+		if _hit_clock >= 0.45:
+			_hit_clock = 0.0
+			_play_hit()
+	_was_repairing = repairing
+
+
+const SOUND_RATE := 22050
+
+
+func _make_wav(samples: PackedFloat32Array, loop: bool) -> AudioStreamWAV:
+	var data := PackedByteArray()
+	data.resize(samples.size() * 2)
+	for i in samples.size():
+		data.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = SOUND_RATE
+	stream.stereo = false
+	stream.data = data
+	if loop:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_begin = 0
+		stream.loop_end = samples.size()
+	return stream
+
+
+func _make_hammer() -> AudioStreamWAV:
+	var count := int(SOUND_RATE * 0.3)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	for i in count:
+		var t := float(i) / SOUND_RATE
+		var noise := randf_range(-1.0, 1.0) * exp(-t * 45.0) * 0.6
+		var thud := sin(TAU * 120.0 * t) * exp(-t * 22.0) * 0.6
+		var click := sin(TAU * 1800.0 * t) * exp(-t * 90.0) * 0.3
+		out[i] = noise + thud + click
+	return _make_wav(out, false)
+
+
+func _make_gas() -> AudioStreamWAV:
+	var count := int(SOUND_RATE * 1.4)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	for i in count:
+		out[i] = 0.0
+	var t := 0.05
+	while t < 1.3:
+		var start := int(t * SOUND_RATE)
+		var freq := randf_range(240.0, 620.0)
+		var life := int(randf_range(0.04, 0.09) * SOUND_RATE)
+		for i in life:
+			var k := start + i
+			if k >= count:
+				break
+			var u := float(i) / SOUND_RATE
+			out[k] += sin(TAU * freq * u) * exp(-u * 38.0) * 0.7
+		t += randf_range(0.07, 0.16)
+	return _make_wav(out, false)
+
+
+func _make_rotor_start() -> AudioStreamWAV:
+	var dur := 2.6
+	var count := int(SOUND_RATE * dur)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	var phase := 0.0
+	for i in count:
+		var t := float(i) / SOUND_RATE
+		var blend := clampf(t / dur, 0.0, 1.0)
+		var freq := lerpf(28.0, 82.0, blend)
+		phase += TAU * freq / SOUND_RATE
+		var saw := fmod(phase / TAU, 1.0) * 2.0 - 1.0
+		var slap := 0.55 + 0.45 * sin(TAU * lerpf(4.0, 15.0, blend) * t)
+		var amp := clampf(t / 0.4, 0.0, 1.0)
+		out[i] = (saw * 0.5 + randf_range(-1.0, 1.0) * 0.18) * slap * amp
+	return _make_wav(out, false)
+
+
+func _make_rotor_loop() -> AudioStreamWAV:
+	var count := int(SOUND_RATE * 1.0)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	for i in count:
+		var t := float(i) / SOUND_RATE
+		var saw := fmod(78.0 * t, 1.0) * 2.0 - 1.0
+		var slap := 0.6 + 0.4 * sin(TAU * 16.0 * t)
+		var hum := sin(TAU * 156.0 * t) * 0.3
+		out[i] = (saw * 0.45 + hum) * slap
+	return _make_wav(out, true)
+
+
+func _make_wind() -> AudioStreamWAV:
+	var count := int(SOUND_RATE * 4.0)
+	var fade := int(SOUND_RATE * 0.4)
+	var buf := PackedFloat32Array()
+	buf.resize(count + fade)
+	var low := 0.0
+	for i in buf.size():
+		var t := float(i) / SOUND_RATE
+		low = lerpf(low, randf_range(-1.0, 1.0), 0.05)
+		var swell := 0.6 + 0.4 * sin(TAU * 0.25 * t) * sin(TAU * 0.13 * t + 1.0)
+		buf[i] = low * swell * 2.5
+	var out := PackedFloat32Array()
+	out.resize(count)
+	for i in count:
+		out[i] = buf[i]
+	for i in fade:
+		var w := float(i) / float(fade)
+		out[i] = buf[i] * w + buf[count + i] * (1.0 - w)
+	return _make_wav(out, true)
