@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bkeq5xr6iyhk4" path="res://assets/nature/intro_dialogue.tscn" id="2_85g3d"]
 [ext_resource type="PackedScene" uid="uid://h6wpknj2osfu" path="res://scenes/task_panel.tscn" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://y8db8cxbkchr" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://cpacwl5lynd77" path="res://scripts/game_manager.gd" id="2_trceg"]
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cw61lvrkddmn1" path="res://assets/Vuori.glb" id="5_tbgi4"]
@@ -67,6 +68,9 @@ world_environment = NodePath("WorldEnvironment")
 crank_display = NodePath("HUD/CrankDisplay")
 music_db = -50.0
 ambience_db = -20.0
+
+[node name="GameManager" type="Node" parent="." unique_id=1657052681]
+script = ExtResource("2_trceg")
 
 [node name="TaskPanel" parent="." unique_id=1871504374 instance=ExtResource("2_choun")]
 
@@ -378,6 +382,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 423.01352, 0, 66.19061)
 
 [node name="Gas Can" parent="Abandoned Car2" unique_id=1213661459 instance=ExtResource("6_o6xl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -353.43097, 4.9803886, 346.85724)
+
+[node name="Gas Can2" parent="Abandoned Car2" unique_id=1824660878 instance=ExtResource("6_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3006496, 4.9803886, 47.6281)
 
 [node name="WreckedCar" parent="Abandoned Car2" unique_id=1893000866 instance=ExtResource("8_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -355.2774, 4.9735527, 345.25763)
