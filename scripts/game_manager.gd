@@ -264,14 +264,41 @@ func _name_has_rotor(node: Node) -> bool:
 
 
 func _holding_hammer() -> bool:
-	var hammer := get_tree().get_first_node_in_group("hammer")
-	if hammer != null:
-		return "is_held" in hammer and bool(hammer.get("is_held"))
-	return _holds_item("hammer")
+	for node in _hammer_list():
+		if bool(node.get("is_held")):
+			return true
+	return false
+
+
+func _is_hammer_node(node: Node) -> bool:
+	if node.is_in_group("hammer"):
+		return true
+	var text := str(node.name).to_lower()
+	if "item_name" in node:
+		text += " " + str(node.get("item_name")).to_lower()
+	return text.contains("hammer")
+
+
+func _hammer_list() -> Array:
+	var found := []
+	if _scene == null:
+		return found
+	for node in _scene.find_children("*", "", true, false):
+		if not ("is_held" in node):
+			continue
+		if not _is_hammer_node(node):
+			continue
+		found.append(node)
+	return found
 
 
 func _hammer_node() -> Node3D:
-	return
+	for node in _hammer_list():
+		if bool(node.get("is_held")):
+			continue
+		return node as Node3D
+	return null
+	
 func _held_fuel_can() -> Node:
 	if _scene == null:
 		return null

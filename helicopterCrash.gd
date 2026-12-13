@@ -11,6 +11,10 @@ extends Node3D
 var repair_timer = 0.0
 var rotor_repaired = false
 var repair_speed = 1.0
+var _hammers: Array[Node] = []
+var _hammer_clock := 0.0
+var _hammer_tries := 0
+
 
 
 func _ready():
@@ -26,18 +30,20 @@ func _ready():
 
 	tail.rotation_degrees.x = -20
 	tail_rotor.visible = false
+	_collect_hammers.call_deferred()
 
 
 func _process(delta):
 	if rotor_repaired:
 		return
 
-	var hammer = get_tree().get_first_node_in_group("hammer")
+	_hammer_clock += delta
+	if _hammer_clock >= 1.0 and _hammer_tries < 6:
+		_hammer_clock = 0.0
+		_hammer_tries += 1
+		_collect_hammers()
 
-	if hammer == null:
-		return
-
-	if not hammer.is_held:
+	if not _holding_hammer():
 		return
 
 	if Input.is_action_pressed("Tool") and looking_at_rotor():
@@ -49,6 +55,37 @@ func _process(delta):
 	else:
 		repair_timer = 0.0
 
+func _collect_hammers() -> void:
+	_hammers.clear()
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	for node in scene.find_children("*", "", true, false):
+		if not ("is_held" in node):
+			continue
+		if _is_hammer(node):
+			_hammers.append(node)
+
+
+func _is_hammer(node: Node) -> bool:
+	if node.is_in_group("hammer"):
+		return true
+	var text := str(node.name).to_lower()
+	if "item_name" in node:
+		text += " " + str(node.get("item_name")).to_lower()
+	return text.contains("hammer")
+
+
+func _holding_hammer() -> bool:
+	for node in _hammers:
+		if not is_instance_valid(node):
+			continue
+		if "is_held" in node and bool(node.get("is_held")):
+			return true
+	for node in get_tree().get_nodes_in_group("hammer"):
+		if "is_held" in node and bool(node.get("is_held")):
+			return true
+	return false
 
 func looking_at_rotor() -> bool:
 	var camera = get_tree().get_first_node_in_group("player_camera")

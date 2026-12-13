@@ -220,7 +220,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Forest" parent="." unique_id=1025168366 instance=ExtResource("3_sugp2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13549042, 0, -0.13477707)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12278795, -0.1616919, -0.46183395)
 
 [node name="MapBoundaries" type="StaticBody3D" parent="." unique_id=432220824]
 
@@ -388,9 +388,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 423.01352, 0, 66.19061)
 
 [node name="Gas Can" parent="Abandoned Car2" unique_id=1213661459 instance=ExtResource("6_o6xl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -353.43097, 4.9803886, 346.85724)
-
-[node name="Gas Can2" parent="Abandoned Car2" unique_id=1824660878 instance=ExtResource("6_o6xl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3006496, 4.9803886, 47.6281)
 
 [node name="WreckedCar" parent="Abandoned Car2" unique_id=1893000866 instance=ExtResource("8_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -355.2774, 4.9735527, 345.25763)
