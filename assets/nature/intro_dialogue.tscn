@@ -23,6 +23,7 @@ signal finished
 	\"I think I'm alone in this forest.\",
 	\"If I want to get out of here, I have to fix the helicopter\",
 	\"I need fuel and parts. I have to search the forest\",
+	\"At least I have this compass to help me navigate the area.\",
 ])
 # secs per line when you dont press a key. 0 means wait for a key
 @export var auto_advance_seconds := 0.0
