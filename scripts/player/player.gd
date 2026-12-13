@@ -54,6 +54,16 @@ var _bar_fill: ColorRect
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_build_stamina_bar()
+	_add_compass()
+
+func _add_compass() -> void:
+	var script := load("res://scripts/UI/compass.gd")
+	if script == null:
+		push_warning("Compass script not found at res://scripts/UI/compass.gd")
+		return
+	var compass: Node = script.new()
+	compass.name = "Compass"
+	add_child(compass)
 
 func _build_stamina_bar() -> void:
 	var layer := CanvasLayer.new()

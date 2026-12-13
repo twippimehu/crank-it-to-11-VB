@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://h6wpknj2osfu" path="res://scenes/task_panel.tscn" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://y8db8cxbkchr" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://cpacwl5lynd77" path="res://scripts/game_manager.gd" id="2_trceg"]
-[ext_resource type="AudioStream" uid="uid://dl5m4qsoq5r5v" path="res://assets/lego-build.mp3" id="3_jbj1t"]
+[ext_resource type="AudioStream" uid="uid://dl5m4qsoq5r5v" path="res://sounds/lego-build.mp3" id="3_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://ch0ryomwodax4" path="res://scenes/world/forest.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dg6p6psof62cc" path="res://scripts/UI/crank_display.gd" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cw61lvrkddmn1" path="res://assets/Vuori.glb" id="5_tbgi4"]
