@@ -2,11 +2,40 @@
 
 [ext_resource type="PackedScene" uid="uid://bqd4mo3mxysps" path="res://art_clown_optimized.glb" id="1_a0ymy"]
 
+[sub_resource type="Animation" id="Animation_a0ymy"]
+resource_name = "Clown_walking"
+length = 0.73333335
+loop_mode = 1
+step = 0.0333
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.244461, 0, 0, 0.969659, 0.13333334, 1, -0.111469, 0, 0, 0.993768, 0.3, 1, 0.244461, 0, 0, 0.969659, 0.5, 1, -0.111469, 0, 0, 0.993768, 0.73333335, 1, 0.244461, 0, 0, 0.969659)
+
+[sub_resource type="Animation" id="Animation_w0bqi"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rm7up"]
+_data = {
+&"Clown_walking": SubResource("Animation_a0ymy"),
+&"RESET": SubResource("Animation_w0bqi")
+}
+
 [node name="Clown" type="Node3D" unique_id=335816264]
-transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+transform = Transform3D(1.7000003, 0, 0, 0, 1.6999999, 0, 0, 0, 1.6999999, 0, 0, 0)
 
 [node name="art_clown_optimized" parent="." unique_id=1794102562 instance=ExtResource("1_a0ymy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023453236, 0, 0.044519186)
+transform = Transform3D(1, 0, 0, 0, 0.99698985, 0.07753231, 0, -0.07753231, 0.99698985, -0.023453236, 0, 0.044519186)
 
 [node name="knife_knife_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/knife" parent_id_path=PackedInt32Array(1794102562, 1578057209) index="0" unique_id=502373207]
 transform = Transform3D(0.9998052, 0.0035899282, -0.019408062, -0.0025119483, 0.99846745, 0.055288732, 0.019576818, -0.055229217, 0.99828184, -0.0012569726, -0.00079619884, 0.027853519)
@@ -16,6 +45,12 @@ transform = Transform3D(0.99973553, 0.021591112, 0.007915288, -0.021986954, 0.99
 
 [node name="Cornea_001_Cornea_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cornea_001" parent_id_path=PackedInt32Array(1794102562, 1665773775) index="0" unique_id=1903847875]
 transform = Transform3D(0.99973553, 0.021591112, 0.007915288, -0.021986954, 0.998304, 0.05390507, -0.006738037, -0.05406481, 0.99851465, 0.017587632, 0.00028455257, -0.04347977)
+
+[node name="boot_lp" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode" parent_id_path=PackedInt32Array(1794102562, 1186888328) index="3" unique_id=1580807683]
+transform = Transform3D(97.088135, -23.956099, 7.610247e-07, 1.0171054e-06, 7.298823e-06, 100, -23.956099, -97.088135, 7.32995e-06, 0, 0, 0)
+
+[node name="boot_lp_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/boot_lp" index="0" unique_id=2003263232]
+transform = Transform3D(0.9996519, -0.0014105141, -0.026343428, -0.0014104992, 0.99428356, -0.10676339, 0.026343435, 0.10676341, 0.9939356, 0.19833225, -0.048269458, -0.0048599015)
 
 [node name="colar_lp_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/colar_lp" parent_id_path=PackedInt32Array(1794102562, 2090968999) index="0" unique_id=824169457]
 transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.044942193, -0.0038026497)
@@ -106,5 +141,8 @@ transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9
 
 [node name="Cube_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cube" parent_id_path=PackedInt32Array(1794102562, 681702253) index="0" unique_id=1553974933]
 transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, 0.02992104, 0.00034725666)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1080805318]
+libraries/ = SubResource("AnimationLibrary_rm7up")
 
 [editable path="art_clown_optimized"]

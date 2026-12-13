@@ -564,8 +564,10 @@ script = ExtResource("14_a8y0u")
 item_scene = ExtResource("15_jkv2x")
 player = NodePath("../Player")
 player_camera = NodePath("../Player/CameraPivot/Camera3D")
-min_spawn_distance = 60.0
+min_spawn_distance = 70.0
 max_spawn_distance = 80.0
+min_spawn_time = 30.0
+max_spawn_time = 60.0
 disappear_delay = 0.2
 disappear_angle = 23.426
 
