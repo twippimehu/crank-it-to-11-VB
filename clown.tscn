@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://brcvuesbmx1bl"]
+
+[ext_resource type="PackedScene" uid="uid://bqd4mo3mxysps" path="res://art_clown_optimized.glb" id="1_a0ymy"]
+
+[node name="Clown" type="Node3D" unique_id=335816264]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="art_clown_optimized" parent="." unique_id=1794102562 instance=ExtResource("1_a0ymy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023453236, 0, 0.044519186)
+
+[node name="knife_knife_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/knife" parent_id_path=PackedInt32Array(1794102562, 1578057209) index="0" unique_id=502373207]
+transform = Transform3D(0.9998052, 0.0035899282, -0.019408062, -0.0025119483, 0.99846745, 0.055288732, 0.019576818, -0.055229217, 0.99828184, -0.0012569726, -0.00079619884, 0.027853519)
+
+[node name="Eye_001_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Eye_001" parent_id_path=PackedInt32Array(1794102562, 660329652) index="0" unique_id=159970285]
+transform = Transform3D(0.99973553, 0.021591112, 0.007915288, -0.021986954, 0.998304, 0.05390507, -0.006738037, -0.05406481, 0.99851465, 0.017582297, 0.00024831295, -0.043478757)
+
+[node name="Cornea_001_Cornea_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cornea_001" parent_id_path=PackedInt32Array(1794102562, 1665773775) index="0" unique_id=1903847875]
+transform = Transform3D(0.99973553, 0.021591112, 0.007915288, -0.021986954, 0.998304, 0.05390507, -0.006738037, -0.05406481, 0.99851465, 0.017587632, 0.00028455257, -0.04347977)
+
+[node name="colar_lp_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/colar_lp" parent_id_path=PackedInt32Array(1794102562, 2090968999) index="0" unique_id=824169457]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.044942193, -0.0038026497)
+
+[node name="Cornea_Cornea_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cornea" parent_id_path=PackedInt32Array(1794102562, 1191806247) index="0" unique_id=812776873]
+transform = Transform3D(0.99933934, 0.035616323, 0.00725314, -0.035912752, 0.9982978, 0.04595433, -0.0056040585, -0.046184435, 0.9989172, 0.028752401, -0.0027086735, -0.037523687)
+
+[node name="hat_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/hat_retopo" parent_id_path=PackedInt32Array(1794102562, 1951585685) index="0" unique_id=347329384]
+transform = Transform3D(0.9994091, 0.03437332, -0.00021841342, -0.034324005, 0.99827766, 0.047577363, 0.0018533807, -0.04754176, 0.9988677, 0.004645705, 0.060676057, -0.008262515)
+
+[node name="body_retopo_M1_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/body_retopo" parent_id_path=PackedInt32Array(1794102562, 1473501146) index="0" unique_id=590841874]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="hand_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/hand_retopo" parent_id_path=PackedInt32Array(1794102562, 1271702767) index="0" unique_id=1227061114]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="glove_retopo_M1_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/glove_retopo" parent_id_path=PackedInt32Array(1794102562, 1040611334) index="0" unique_id=1430685213]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="Dente12_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente12_retopo" parent_id_path=PackedInt32Array(1794102562, 179852039) index="0" unique_id=589959241]
+transform = Transform3D(0.99857414, -0.008783251, 0.052657783, 0.007497221, 0.99967, 0.024571657, -0.052856237, -0.024141848, 0.99831045, 0.04315929, 0.021192178, -0.008208156)
+
+[node name="Dente11_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente11_retopo" parent_id_path=PackedInt32Array(1794102562, 1345412061) index="0" unique_id=51597827]
+transform = Transform3D(0.9988321, -0.008400857, 0.04757937, 0.006810695, 0.99941605, 0.033484608, -0.0478329, -0.03312145, 0.99830616, 0.038422883, 0.028319798, -0.009391665)
+
+[node name="Dente10_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente10_retopo" parent_id_path=PackedInt32Array(1794102562, 1696890615) index="0" unique_id=1669704158]
+transform = Transform3D(0.9992321, -0.009103656, 0.038108274, 0.0074296296, 0.9990108, 0.043843977, -0.038469754, -0.043527197, 0.9983113, 0.031196252, 0.03676845, -0.0054439306)
+
+[node name="Dente9_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente9_retopo" parent_id_path=PackedInt32Array(1794102562, 643638295) index="0" unique_id=1682268226]
+transform = Transform3D(0.99979806, -0.0078826845, 0.018492073, 0.0068511367, 0.99845207, 0.055196326, -0.018898536, -0.055058487, 0.9983045, 0.0154803395, 0.045879245, -0.00058853626)
+
+[node name="Dente8_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente8_retopo" parent_id_path=PackedInt32Array(1794102562, 501641174) index="0" unique_id=978052044]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="Dente7_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente7_retopo" parent_id_path=PackedInt32Array(1794102562, 139666093) index="0" unique_id=487935185]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="Dente6_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente6_retopo" parent_id_path=PackedInt32Array(1794102562, 1833921333) index="0" unique_id=1843978362]
+transform = Transform3D(0.9986584, 0.0012978315, 0.051767677, -0.0027270615, 0.9996169, 0.02754775, -0.051712085, -0.027651964, 0.99827933, 0.043245204, 0.022967853, -0.0025874376)
+
+[node name="Dente5_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente5_retopo" parent_id_path=PackedInt32Array(1794102562, 1974410769) index="0" unique_id=1959972165]
+transform = Transform3D(0.99905694, 0.00039741397, 0.043416478, -0.0021118224, 0.9992194, 0.039449375, -0.043366898, -0.03950385, 0.99827784, 0.036216646, 0.033000015, 0.001766324)
+
+[node name="Dente4_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente4_retopo" parent_id_path=PackedInt32Array(1794102562, 184436401) index="0" unique_id=76777339]
+transform = Transform3D(0.9991491, -0.0027044117, 0.041155852, 0.000983417, 0.99912643, 0.04178056, -0.04123289, -0.04170453, 0.99827886, 0.03439509, 0.034898005, -0.0010102987)
+
+[node name="Dente3_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente3_retopo" parent_id_path=PackedInt32Array(1794102562, 826748221) index="0" unique_id=1808122454]
+transform = Transform3D(0.9996167, -0.0030612648, 0.027519275, 0.0016331077, 0.9986578, 0.05176873, -0.027640808, -0.051703937, 0.9982799, 0.02304225, 0.043245107, -0.00024735928)
+
+[node name="Dente2_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente2_retopo" parent_id_path=PackedInt32Array(1794102562, 1756605660) index="0" unique_id=566129304]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="Dente1_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Dente1_retopo" parent_id_path=PackedInt32Array(1794102562, 1878287209) index="0" unique_id=528447505]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="gengivaBaixo_Retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/gengivaBaixo_Retopo" parent_id_path=PackedInt32Array(1794102562, 2059213966) index="0" unique_id=1505240874]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="gengivaTopo_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/gengivaTopo_retopo" parent_id_path=PackedInt32Array(1794102562, 877456227) index="0" unique_id=1935748067]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="mouth_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/mouth_retopo" parent_id_path=PackedInt32Array(1794102562, 532814363) index="0" unique_id=1934786016]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="hood2_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/hood2_retopo" parent_id_path=PackedInt32Array(1794102562, 802151050) index="0" unique_id=67992244]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="FaceEyes_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/FaceEyes_retopo" parent_id_path=PackedInt32Array(1794102562, 1388566342) index="0" unique_id=185521273]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="mask_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/mask_retopo" parent_id_path=PackedInt32Array(1794102562, 911379348) index="0" unique_id=1097448156]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="corda_chapeu_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/corda_chapeu" parent_id_path=PackedInt32Array(1794102562, 898108813) index="0" unique_id=352361621]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, 0.044137403, -0.0022194386)
+
+[node name="hood_retopo_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/hood_retopo" parent_id_path=PackedInt32Array(1794102562, 554723836) index="0" unique_id=2143982169]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, -0.05107288, -0.003824898)
+
+[node name="Circle_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Circle" parent_id_path=PackedInt32Array(1794102562, 664698249) index="0" unique_id=136657202]
+transform = Transform3D(0.99900764, -0.03358507, -0.029252589, 0.034678757, 0.99868643, 0.037719756, 0.027947336, -0.038696766, 0.9988601, 0.012214355, -0.009976536, 0.0053135157)
+
+[node name="Eye_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Eye" parent_id_path=PackedInt32Array(1794102562, 932409868) index="0" unique_id=1041567913]
+transform = Transform3D(0.99933934, 0.035616323, 0.00725314, -0.035912752, 0.9982978, 0.04595433, -0.0056040585, -0.046184435, 0.9989172, 0.028752401, -0.0027086735, -0.037523687)
+
+[node name="Cube_001_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cube_001" parent_id_path=PackedInt32Array(1794102562, 880110806) index="0" unique_id=2124022873]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, 0.014163896, 0.0010335445)
+
+[node name="Cube_M2_Bloody_0" parent="art_clown_optimized/world/Sketchfab_model/2397a0f67ae3420bb1c885d8a632e808_fbx/RootNode/Cube" parent_id_path=PackedInt32Array(1794102562, 681702253) index="0" unique_id=1553974933]
+transform = Transform3D(1, 0, 0, 0, 0.9982771, 0.058675513, 0, -0.058675513, 0.9982771, 0, 0.02992104, 0.00034725666)
+
+[editable path="art_clown_optimized"]
