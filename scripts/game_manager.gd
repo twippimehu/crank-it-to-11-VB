@@ -11,6 +11,7 @@ signal night_failed
 @export var use_key: Key = KEY_F
 @export var aim_range := 6.0
 @export var repair_seconds := 4.0
+@export var pickup_cue_range := 6.0
 
 var rotor_fixed := false
 var fuel_added := false
@@ -116,7 +117,11 @@ func _update_cues() -> void:
 			_hide_cue()
 			return
 		if not _holding_hammer():
-			_show_cue("Pick up the hammer.", false)
+			var hammer := _hammer_node()
+			if hammer != null and _player.global_position.distance_to(hammer.global_position) <= pickup_cue_range:
+				_show_cue("Pick up the hammer.", false)
+			else:
+				_hide_cue()
 			return
 		if Input.is_action_pressed("Tool"):
 			var progress := _repair_progress()
@@ -225,6 +230,8 @@ func _holding_hammer() -> bool:
 	return _holds_item("hammer")
 
 
+func _hammer_node() -> Node3D:
+	return
 func _held_fuel_can() -> Node:
 	if _scene == null:
 		return null

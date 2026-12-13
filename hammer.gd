@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-@export var pickup_range: float = 8.0
+@export var pickup_range: float = 3.0
 
 var player_camera: Camera3D
 var hand_position: Marker3D

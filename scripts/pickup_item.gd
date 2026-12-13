@@ -3,7 +3,7 @@ extends RigidBody3D
 ## Pick this item up with E.
 
 @export var item_name := "gas can"
-@export var pickup_range := 8.0
+@export var pickup_range := 3.0
 @export var glow_color := Color(1.0, 0.86, 0.6)
 @export var glow_energy := 0.9
 @export var glow_range := 2.5
