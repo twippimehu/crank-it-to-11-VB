@@ -4,7 +4,6 @@ extends Node3D
 @export var item_scene: PackedScene
 @export var player: Node3D
 @export var player_camera: Camera3D
-@export var animation_player: AnimationPlayer
 
 @export_group("Spawn Distance")
 @export var min_spawn_distance := 40.0
@@ -20,18 +19,21 @@ extends Node3D
 @export var min_spawn_time := 5.0
 @export var max_spawn_time := 15.0
 
-@export_group("Clown Rotation")
-@export var reverse_direction := true
-
-@export_group("Clown Visibility")
-@export var disappear_delay := 0.5
-@export_range(5.0, 90.0) var disappear_angle := 25.0
+@export_group("Stalking")
+@export var stalk_speed := 1.0
+@export var aggro_distance := 10.0
 
 @export_group("Aggro")
-@export var aggro_distance := 10.0
 @export var run_speed := 8.0
 @export var aggro_duration := 10.0
-@export var run_animation_name: StringName = "Clown_running"
+@export var run_animation_name: StringName = "Clown_walking"
+
+@export_group("Clown Rotation")
+@export var rotation_speed := 8.0
+
+@export_group("Visibility")
+@export var disappear_delay := 0.5
+@export var visibility_height := 1.5
 
 var current_clown: Node3D = null
 
@@ -46,6 +48,40 @@ func _ready():
 	randomize()
 	spawn_loop()
 
+
+# -------------------------
+# ROTATION
+# -------------------------
+
+func get_player_angle() -> float:
+	var direction = player.global_position - current_clown.global_position
+	direction.y = 0.0
+
+	return atan2(-direction.x, -direction.z) + PI
+
+
+func face_player(delta: float, instant := false):
+	if not is_instance_valid(current_clown):
+		return
+
+	if player == null:
+		return
+
+	var target_angle = get_player_angle()
+
+	if instant:
+		current_clown.global_rotation.y = target_angle
+	else:
+		current_clown.global_rotation.y = lerp_angle(
+			current_clown.global_rotation.y,
+			target_angle,
+			1.0 - exp(-rotation_speed * delta)
+		)
+
+
+# -------------------------
+# SPAWNING
+# -------------------------
 
 func spawn_loop():
 	await get_tree().create_timer(initial_spawn_delay).timeout
@@ -86,6 +122,9 @@ func spawn_clown():
 
 		current_clown.global_position = spawn_position
 
+		# Spawn facing the player.
+		face_player(0.0, true)
+
 		has_been_seen = false
 		invisible_timer = 0.0
 
@@ -94,6 +133,10 @@ func spawn_clown():
 
 		return
 
+
+# -------------------------
+# CHECK SPAWN OBSTACLES
+# -------------------------
 
 func has_clear_view(spawn_position: Vector3) -> bool:
 	if player_camera == null:
@@ -129,6 +172,50 @@ func has_clear_view(spawn_position: Vector3) -> bool:
 	return true
 
 
+# -------------------------
+# CHECK PLAYER VISIBILITY
+# -------------------------
+
+func can_player_see_clown() -> bool:
+	if not is_instance_valid(current_clown):
+		return false
+
+	var space_state = get_world_3d().direct_space_state
+
+	var camera_position = player_camera.global_position
+
+	var clown_position = (
+		current_clown.global_position
+		+ Vector3.UP * visibility_height
+	)
+
+	var exclude = []
+
+	if player is CollisionObject3D:
+		exclude.append(player.get_rid())
+
+	var query = PhysicsRayQueryParameters3D.create(
+		camera_position,
+		clown_position,
+		obstacle_collision_mask,
+		exclude
+	)
+
+	var result = space_state.intersect_ray(query)
+
+	if not result.is_empty():
+		var hit_object = result.get("collider")
+
+		if hit_object is Node and current_clown.is_ancestor_of(hit_object):
+			return true
+
+	return result.is_empty()
+
+
+# -------------------------
+# MAIN AI
+# -------------------------
+
 func _process(delta):
 	if not is_instance_valid(current_clown):
 		current_clown = null
@@ -137,50 +224,41 @@ func _process(delta):
 	if player == null or player_camera == null:
 		return
 
-	# Direction towards player
 	var direction = player.global_position - current_clown.global_position
 	direction.y = 0.0
 
 	var distance = direction.length()
 
-	if direction.length_squared() > 0.001:
-
-		# Face player
-		var target_angle = atan2(-direction.x, -direction.z)
-
-		if reverse_direction:
-			target_angle += PI
-
-		current_clown.global_rotation.y = target_angle
-
-	# Check distance and activate aggression
+	# Check aggro distance.
 	if not is_aggressive and distance <= aggro_distance:
 		start_aggro()
 
-	# AGGRESSIVE BEHAVIOUR
+	# -------------------------
+	# AGGRESSIVE MODE
+	# -------------------------
+
 	if is_aggressive:
+
+		# Continuously rotate towards the player while running.
+		face_player(delta)
 
 		aggro_timer += delta
 
-		# Run towards player
 		if direction.length_squared() > 0.001:
+
 			current_clown.global_position += (
 				direction.normalized() * run_speed * delta
 			)
 
-		# Disappear after 10 seconds
 		if aggro_timer >= aggro_duration:
-			current_clown.queue_free()
-			current_clown = null
+			remove_clown()
 
-			is_aggressive = false
-			has_been_seen = false
-			return
-
-		# Do not run normal disappearance checks
 		return
 
-	# NORMAL VISIBILITY CHECK
+	# -------------------------
+	# NORMAL VISIBILITY
+	# -------------------------
+
 	var screen_position = player_camera.unproject_position(
 		current_clown.global_position
 	)
@@ -191,16 +269,6 @@ func _process(delta):
 		current_clown.global_position
 	)
 
-	var to_clown = (
-		current_clown.global_position - player_camera.global_position
-	).normalized()
-
-	var camera_forward = -player_camera.global_transform.basis.z
-
-	var dot = clamp(camera_forward.dot(to_clown), -1.0, 1.0)
-
-	var angle = rad_to_deg(acos(dot))
-
 	var on_screen = (
 		screen_position.x >= 0
 		and screen_position.x <= viewport_size.x
@@ -208,30 +276,91 @@ func _process(delta):
 		and screen_position.y <= viewport_size.y
 	)
 
-	var can_see_clown = (
+	var can_see = (
 		in_front
 		and on_screen
-		and angle <= disappear_angle
+		and can_player_see_clown()
 	)
 
-	if can_see_clown:
+	# -------------------------
+	# PLAYER SEES CLOWN
+	# -------------------------
+
+	if can_see:
+
 		has_been_seen = true
 		invisible_timer = 0.0
 
-	elif has_been_seen:
+		# Freeze while watched.
+		return
+
+	# -------------------------
+	# PLAYER LOOKS AWAY
+	# -------------------------
+
+	if has_been_seen:
+
 		invisible_timer += delta
 
 		if invisible_timer >= disappear_delay:
-			current_clown.queue_free()
-			current_clown = null
-			has_been_seen = false
-			invisible_timer = 0.0
+			remove_clown()
 
+		return
+
+	# -------------------------
+	# STALKING MODE
+	# -------------------------
+
+	# Rotate towards the player while stalking.
+	face_player(delta)
+
+	if direction.length_squared() > 0.001:
+
+		current_clown.global_position += (
+			direction.normalized() * stalk_speed * delta
+		)
+
+
+# -------------------------
+# START AGGRO
+# -------------------------
 
 func start_aggro():
 	is_aggressive = true
 	aggro_timer = 0.0
 
-	# Play running animation
-	if animation_player != null:
-		animation_player.play(run_animation_name)
+	var anim = current_clown.find_child(
+		"AnimationPlayer",
+		true,
+		false
+	)
+
+	if anim != null:
+
+		if anim.has_animation(run_animation_name):
+			anim.play(run_animation_name)
+			print("Clown running animation started!")
+
+		else:
+			print("Animation not found: ", run_animation_name)
+			print("Available animations: ", anim.get_animation_list())
+
+	else:
+		print("AnimationPlayer not found inside Clown!")
+
+
+# -------------------------
+# REMOVE CLOWN
+# -------------------------
+
+func remove_clown():
+	if is_instance_valid(current_clown):
+		current_clown.queue_free()
+
+	current_clown = null
+
+	has_been_seen = false
+	invisible_timer = 0.0
+
+	is_aggressive = false
+	aggro_timer = 0.0
