@@ -10,6 +10,11 @@ extends Node3D
 @export var ambience_path := "res://music/forest_ambience.mp3"
 @export var ambience_db := -18.0
 
+@export_group("Dark")
+@export var start_darkness := 0.55
+@export var fog_on_camera := true
+@export var crash_fire := true
+
 @export_group("Fog")
 @export var fog_density := 0.008
 
@@ -38,7 +43,9 @@ func _ready() -> void:
 	_ambient_energy = env.ambient_light_energy
 	_background_energy = env.background_energy_multiplier
 	_collect_lights()
-
+	_apply_darkness()
+	_add_crash_site()
+	
 	_music_offset_db = Settings.music_offset_db()
 	_forest_offset_db = Settings.forest_offset_db()
 	if Settings.track_path() != "":
@@ -52,6 +59,67 @@ func _ready() -> void:
 
 	crank_display.hour_changed.connect(_on_hour_changed)
 
+func _apply_darkness() -> void:
+	var env := world_environment.environment
+	_ambient_energy *= start_darkness
+	env.ambient_light_energy = _ambient_energy
+	_background_energy *= start_darkness
+	env.background_energy_multiplier = _background_energy
+	for i in _lights.size():
+		_light_energy[i] *= start_darkness
+		if is_instance_valid(_lights[i]):
+			_lights[i].light_energy = _light_energy[i]
+	var cam_env := _camera_environment()
+	if cam_env == null:
+		return
+	cam_env.background_energy_multiplier = cam_env.background_energy_multiplier * start_darkness
+	if fog_on_camera:
+		cam_env.fog_enabled = true
+		cam_env.fog_density = fog_density
+
+
+func _camera_environment() -> Environment:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.environment == null:
+		return null
+	return camera.environment
+
+
+func _ramp_camera_fog(t: float) -> void:
+	if not fog_on_camera:
+		return
+	var cam_env := _camera_environment()
+	if cam_env == null:
+		return
+	cam_env.fog_enabled = true
+	cam_env.fog_density = lerpf(fog_density, fog_at_last_hour, t)
+
+
+func _add_crash_site() -> void:
+	var helicopter := _find_helicopter(self)
+	if helicopter == null:
+		push_warning("No helicopter found. The crash site stays plain.")
+		return
+	var script := load("res://scripts/scene/crash_site.gd")
+	if script == null:
+		push_warning("Crash site script not found at res://scripts/scene/crash_site.gd")
+		return
+	var site: Node3D = script.new()
+	site.name = "CrashSite"
+	site.set("fire_on", crash_fire)
+	add_child(site)
+	site.global_position = helicopter.global_position
+	site.global_rotation = Vector3(0, helicopter.global_rotation.y, 0)
+
+
+func _find_helicopter(node: Node) -> Node3D:
+	for child in node.get_children():
+		if "rotor_repaired" in child:
+			return child as Node3D
+		var found := _find_helicopter(child)
+		if found != null:
+			return found
+	return null
 
 func _play_loop(path: String, volume_db: float) -> AudioStreamPlayer:
 	if not ResourceLoader.exists(path):
@@ -82,6 +150,7 @@ func _on_hour_changed(hour: int) -> void:
 	env.fog_density = lerpf(fog_density, fog_at_last_hour, t)
 	env.ambient_light_energy = lerpf(_ambient_energy, ambient_at_last_hour, t)
 	env.background_energy_multiplier = lerpf(_background_energy, background_at_last_hour, t)
+	_ramp_camera_fog(t)
 	for i in _lights.size():
 		if is_instance_valid(_lights[i]):
 			_lights[i].light_energy = lerpf(_light_energy[i], light_at_last_hour, t)
