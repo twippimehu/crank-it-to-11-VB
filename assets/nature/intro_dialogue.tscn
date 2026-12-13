@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://bkeq5xr6iyhk4"]
+
+[ext_resource type="FontFile" uid="uid://b6vtxuk76jgfy" path="res://fonts/SpecialElite-Regular.ttf" id="1_yu5h7"]
+
+[sub_resource type="GDScript" id="GDScript_4gob1"]
+resource_name = "intro_dialogue.gd"
+script/source = "extends CanvasLayer
+
+# intro thoughts for jack with a wake up effect
+
+signal finished
+@export var text_font: Font
+
+@export_group(\"Lines\")
+@export var lines: PackedStringArray = PackedStringArray([
+	\"...\",
+	\"... where am I?\",
+	\"Grass, Trees, and heavy Fog ... \",
+	\"Oh nah this is not the runway\",
+	\"My head hurts. The helicopter...\",
+	\"It's destroyed. Even the rotor is broken.\",
+	\"No radio. No signal.\",
+	\"I think I'm alone in this forest.\",
+	\"If I want to get out of here, I have to fix the helicopter\",
+	\"I need fuel and parts. I have to search the forest\",
+])
+# secs per line when you dont press a key. 0 means wait for a key
+@export var auto_advance_seconds := 0.0
+# letters per second
+@export var type_speed := 25.0
+# seconds before the first thought
+@export var wait_before_start := 0.5
+# seconds for the text to fade in and out
+@export var fade_time := 0.4
+
+@export_group(\"Player\")
+@export var lock_player := true
+
+@export_group(\"Wake up\")
+@export var fade_from_black_time := 2.0
+@export var wake_tilt_degrees := 22.0
+@export var wake_roll_degrees := 8.0
+@export var wake_drop := 0.6
+@export var wake_time := 4.0
+
+@export_group(\"Look\")
+@export var font_size := 30
+@export var text_color := Color(0.92, 0.92, 0.88, 1.0)
+@export var bottom_margin := 110
+@export var side_margin := 160
+@export var show_hint := true
+
+@export_group(\"Debug\")
+@export var debug_report := true
+
+const ADVANCE_KEYS := [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_E, KEY_F]
+
+var _label: Label
+var _hint: Label
+var _black: ColorRect
+var _advance := false
+
+var _camera: Camera3D
+var _cam_base_pos := Vector3.ZERO
+var _cam_base_rot := Vector3.ZERO
+var _wake_on := false
+var _wake_t := 0.0
+var _said_no_camera := false
+
+
+func _ready() -> void:
+	layer = 10
+	_build_ui()
+	_run()
+
+
+func _process(delta: float) -> void:
+	if not _wake_on:
+		return
+
+	if _camera == null:
+		_camera = get_viewport().get_camera_3d()
+		if _camera == null:
+			if debug_report and not _said_no_camera:
+				_said_no_camera = true
+				print(\"[intro] No Camera3D found yet. Wake effect waits.\")
+			return
+		_cam_base_pos = _camera.position
+		_cam_base_rot = _camera.rotation
+		if debug_report:
+			print(\"[intro] Camera: \", _camera.get_path(), \" base pos \", _cam_base_pos, \" base rot \", _cam_base_rot)
+
+	_wake_t = minf(_wake_t + delta / maxf(wake_time, 0.01), 1.0)
+	# smooth start and smooth stop
+	var lift := _wake_t * _wake_t * (3.0 - 2.0 * _wake_t)
+	var left := 1.0 - lift
+
+	_camera.rotation.x = _cam_base_rot.x - deg_to_rad(absf(wake_tilt_degrees)) * left
+	_camera.rotation.z = _cam_base_rot.z + deg_to_rad(wake_roll_degrees) * left
+	_camera.position.y = _cam_base_pos.y - wake_drop * left
+
+	if _wake_t >= 1.0:
+		_end_wake()
+
+
+func _end_wake() -> void:
+	_wake_on = false
+	if _camera != null:
+		_camera.position = _cam_base_pos
+		_camera.rotation = _cam_base_rot
+
+
+func _input(event: InputEvent) -> void:
+	if _label == null:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode in ADVANCE_KEYS:
+			_advance = true
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance = true
+
+
+func _build_ui() -> void:
+	var root := Control.new()
+	root.name = \"Root\"
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+
+	_black = ColorRect.new()
+	_black.name = \"Black\"
+	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_black.color = Color(0, 0, 0, 1)
+	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_black)
+
+	_label = Label.new()
+	_label.name = \"Line\"
+	_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_label.offset_left = side_margin
+	_label.offset_right = -side_margin
+	_label.offset_top = -bottom_margin - 150
+	_label.offset_bottom = -bottom_margin
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if text_font != null:
+		_label.add_theme_font_override(\"font\", text_font)
+	_label.add_theme_font_override(\"font\", text_font)
+	_label.add_theme_font_size_override(\"font_size\", font_size)
+	_label.add_theme_color_override(\"font_color\", text_color)
+	_label.add_theme_color_override(\"font_outline_color\", Color(0, 0, 0, 1))
+	_label.add_theme_constant_override(\"outline_size\", 8)
+	_label.modulate.a = 0.0
+	root.add_child(_label)
+
+	_hint = Label.new()
+	_hint.name = \"Hint\"
+	_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_hint.offset_left = -300
+	_hint.offset_top = -56
+	_hint.offset_right = -32
+	_hint.offset_bottom = -28
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.text = \"SPACE / E / click  -  next\"
+	_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint.add_theme_font_size_override(\"font_size\", 16)
+	_hint.add_theme_color_override(\"font_color\", Color(1, 1, 1, 1))
+	_hint.add_theme_color_override(\"font_outline_color\", Color(0, 0, 0, 1))
+	_hint.add_theme_constant_override(\"outline_size\", 5)
+	_hint.modulate.a = 0.0
+	_hint.visible = show_hint
+	root.add_child(_hint)
+
+
+func _run() -> void:
+	var player := _find_player()
+	if debug_report:
+		if player == null:
+			print(\"[intro] No player node found. Controls stay on.\")
+		else:
+			print(\"[intro] Player: \", player.get_path(), \" lock prop: \", \"controls_enabled\" in player)
+	_set_player_controls(false, player)
+	_start_black_fade()
+	_start_wake()
+
+	await get_tree().create_timer(wait_before_start).timeout
+
+	if show_hint:
+		var hint_tween := create_tween()
+		hint_tween.tween_property(_hint, \"modulate:a\", 0.75, fade_time)
+
+	for line in lines:
+		_advance = false
+		await _show_line(line)
+		if auto_advance_seconds > 0.0:
+			await get_tree().create_timer(auto_advance_seconds).timeout
+		else:
+			await _wait_for_advance()
+
+	var fade := create_tween()
+	fade.tween_property(_label, \"modulate:a\", 0.0, fade_time)
+	if show_hint:
+		fade.parallel().tween_property(_hint, \"modulate:a\", 0.0, fade_time)
+	await fade.finished
+
+	_set_player_controls(true, player)
+	finished.emit()
+
+
+func _start_black_fade() -> void:
+	if fade_from_black_time <= 0.0:
+		_black.visible = false
+		return
+	_black.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_property(_black, \"modulate:a\", 0.0, fade_from_black_time)
+	tween.tween_callback(func() -> void: _black.visible = false)
+
+
+func _start_wake() -> void:
+	if wake_tilt_degrees == 0.0 and wake_roll_degrees == 0.0 and wake_drop == 0.0:
+		return
+	_wake_t = 0.0
+	_wake_on = true
+
+
+func _show_line(line: String) -> void:
+	_label.text = line
+	_label.visible_characters = 0
+
+	var fade_in := create_tween()
+	fade_in.tween_property(_label, \"modulate:a\", 1.0, fade_time)
+
+	if type_speed <= 0.0:
+		_label.visible_characters = -1
+	else:
+		var wait := 1.0 / type_speed
+		while _label.visible_characters < line.length():
+			await get_tree().create_timer(wait).timeout
+			if _advance:
+				break
+			_label.visible_characters += 1
+		_label.visible_characters = -1
+
+
+func _wait_for_advance() -> void:
+	_advance = false
+	while not _advance:
+		await get_tree().process_frame
+	_advance = false
+
+
+# find the player: first by group \"player\", then walk up from the camera
+func _find_player() -> Node:
+	var by_group := get_tree().get_first_node_in_group(\"player\")
+	if by_group != null:
+		return by_group
+	var cam := get_viewport().get_camera_3d()
+	var node: Node = cam
+	while node != null:
+		if \"controls_enabled\" in node or \"camera_pivot\" in node:
+			if debug_report:
+				print(\"[intro] Player found from camera: \", node.get_path())
+			return node
+		if node == get_tree().root:
+			break
+		node = node.get_parent()
+	return null
+
+
+func _set_player_controls(enabled: bool, player: Node) -> void:
+	if not lock_player or player == null:
+		return
+	if \"controls_enabled\" in player:
+		player.set(\"controls_enabled\", enabled)
+"
+
+[node name="IntroDialogue" type="CanvasLayer" unique_id=2067638216]
+layer = 10
+script = SubResource("GDScript_4gob1")
+text_font = ExtResource("1_yu5h7")

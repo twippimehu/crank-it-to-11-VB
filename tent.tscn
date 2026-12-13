@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cft1vdli2jtwy"]
+
+[ext_resource type="PackedScene" uid="uid://wkn6mym2j6qs" path="res://assets/nomad-tent_cc263c.glb" id="1_qxh2c"]
+
+[node name="Tent" type="Node3D" unique_id=1355749462]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="nomad-tent_cc263c2" parent="." unique_id=109344126 instance=ExtResource("1_qxh2c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3566823, 0, -0.26463437)
+
+[editable path="nomad-tent_cc263c2"]

@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://dprc7uqsbo5ld"]
+
+[ext_resource type="Script" uid="uid://byvyf88ng1ha" path="res://main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://b54ry74u3f5jq" path="res://scripts/menu_background.png" id="2_7vrkn"]
+[ext_resource type="FontFile" uid="uid://ciu2lp1kfp00m" path="res://fonts/BebasNeue-Regular.ttf" id="3_fu7sn"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.06, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.52, 0.3, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.03, 0.04, 0.04, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.52, 0.3, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.15, 0.16, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.73, 0.4, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Control" unique_id=2111529172]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1272105394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.07, 1)
+
+[node name="Photo" type="TextureRect" parent="." unique_id=374628863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_7vrkn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1675204131]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.25)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=2022105660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 340
+theme_override_constants/margin_bottom = 60
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=701625317]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Column" unique_id=1918804625]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.21775272, 0.64606756, 0.9357424, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 76
+text = "Cold Engine"
+
+[node name="Subtitle" type="Label" parent="Margin/Column" unique_id=978404250]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.78, 0.63, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+
+[node name="Gap1" type="Control" parent="Margin/Column" unique_id=2069804936]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Margin/Column" unique_id=2006687337]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.88, 0.87, 0.82, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/focus = SubResource("hover")
+text = "Play"
+
+[node name="Settings" type="Button" parent="Margin/Column" unique_id=270029291]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.88, 0.87, 0.82, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/focus = SubResource("hover")
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Margin/Column" unique_id=533374565]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.88, 0.87, 0.82, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/focus = SubResource("hover")
+text = "Quit"
+
+[node name="Gap2" type="Control" parent="Margin/Column" unique_id=1679061438]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Margin/Column" unique_id=1432973009]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.72, 0.74, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "also try terraria!"
