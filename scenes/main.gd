@@ -18,17 +18,26 @@ extends Node3D
 @export var music_db_at_last_hour := -6.0
 @export var pitch_at_last_hour := 0.86
 @export var ambience_db_at_last_hour := -8.0
+@export var light_at_last_hour := 0.22
+@export var ambient_at_last_hour := 0.10
+@export var background_at_last_hour := 0.16
 
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
 var _music_offset_db := 0.0
 var _forest_offset_db := 0.0
-
+var _lights: Array[DirectionalLight3D] = []
+var _light_energy: PackedFloat32Array = PackedFloat32Array()
+var _ambient_energy := 0.7
+var _background_energy := 1.0
 
 func _ready() -> void:
 	var env := world_environment.environment
 	env.fog_enabled = true
 	env.fog_density = fog_density
+	_ambient_energy = env.ambient_light_energy
+	_background_energy = env.background_energy_multiplier
+	_collect_lights()
 
 	_music_offset_db = Settings.music_offset_db()
 	_forest_offset_db = Settings.forest_offset_db()
@@ -58,12 +67,24 @@ func _play_loop(path: String, volume_db: float) -> AudioStreamPlayer:
 	audio.play()
 	return audio
 
+func _collect_lights() -> void:
+	for node in find_children("*", "DirectionalLight3D", true, false):
+		var light := node as DirectionalLight3D
+		if light == null:
+			continue
+		_lights.append(light)
+		_light_energy.append(light.light_energy)
 
 func _on_hour_changed(hour: int) -> void:
 	var nights := maxi(crank_display.last_hour - 1, 1)
 	var t := clampf(float(hour - 1) / float(nights), 0.0, 1.0)
 	var env := world_environment.environment
 	env.fog_density = lerpf(fog_density, fog_at_last_hour, t)
+	env.ambient_light_energy = lerpf(_ambient_energy, ambient_at_last_hour, t)
+	env.background_energy_multiplier = lerpf(_background_energy, background_at_last_hour, t)
+	for i in _lights.size():
+		if is_instance_valid(_lights[i]):
+			_lights[i].light_energy = lerpf(_light_energy[i], light_at_last_hour, t)
 	if _music != null:
 		_music.volume_db = lerpf(music_db, music_db_at_last_hour, t) + _music_offset_db
 		_music.pitch_scale = lerpf(1.0, pitch_at_last_hour, t)

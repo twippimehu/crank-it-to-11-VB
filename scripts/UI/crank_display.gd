@@ -1,34 +1,30 @@
 extends Control
 class_name CrankDisplay
 
-# 11 hour system. The label shows HOUR 1 to HOUR 11.
-# One hour lasts a set number of real seconds. At each new hour the screen
-# goes black for a moment, like the hour change in FNAF, and a short line
-# of Jack's thoughts shows at the bottom of the screen.
-# Listen to the signal hour_changed to make the night harder.
+# 11 hour system
 
 signal hour_changed(hour: int)
 signal night_over
 
 @export_group("Clock")
-@export var seconds_per_hour := 180.0
+@export var seconds_per_hour := 5.0
 @export var start_hour := 1
 @export var last_hour := 11
 @export var wait_for_intro := true
 
 @export_group("Hour lines")
 @export var hour_lines: PackedStringArray = PackedStringArray([
-	"1",
-	"2",
-	"3",
-	"4",
-	"5",
-	"6",
-	"7",
-	"8",
-	"9",
-	"10",
-	"11",
+	"The night is long. Eleven hours until dawn.",
+	"Fog, trees, and one broken helicopter. Fine. Ten hours until dawn.",
+	"Every sound out here is a tree. I hope. Nine hours until dawn.",
+	"The light is going. My hands are cold. Eight hours until dawn.",
+	"I can hear something walking. Not me. Seven hours until dawn.",
+	"I keep telling myself it is only wind. Six hours until dawn.",
+	"Half the night gone. The dark feels heavy now. Five hour until dawn.",
+	"My legs are slow. I can't outrun anything. Four hours until dawn.",
+	"It is close. I saw a shape between the trees. Three hours until dawn.",
+	"One hour left. Keep moving.",
+	"Last hour. If the rotor turns, I am gone.",
 ])
 @export var note_hold := 4.0
 @export var note_fade := 0.4
@@ -228,7 +224,10 @@ func _show_note(n: int) -> void:
 	var index := n - 1
 	if index < 0 or index >= hour_lines.size():
 		return
-	var text := hour_lines[index]
+	show_thought(hour_lines[index])
+
+
+func show_thought(text: String, hold: float = -1.0) -> void:
 	if text == "" or _note == null or _note_label == null:
 		return
 	_note_label.text = text
@@ -237,5 +236,5 @@ func _show_note(n: int) -> void:
 	_note.modulate.a = 0.0
 	_note_tween = create_tween()
 	_note_tween.tween_property(_note, "modulate:a", 1.0, note_fade)
-	_note_tween.tween_interval(note_hold)
+	_note_tween.tween_interval(note_hold if hold < 0.0 else hold)
 	_note_tween.tween_property(_note, "modulate:a", 0.0, note_fade)

@@ -102,8 +102,8 @@ mesh = SubResource("BoxMesh_xa11k")
 
 [node name="Player" parent="." unique_id=1635731042 node_paths=PackedStringArray("debug_label") groups=["player"] instance=ExtResource("2_sugp2")]
 transform = Transform3D(-0.77799594, 0, -0.62826926, 0, 1, 0, 0.62826926, 0, -0.77799594, 3.6981087, 1.6, 29.861513)
-speed = 8.0
-sprint_speed = 13.0
+speed = 6.0
+sprint_speed = 11.0
 ground_acceleration = 15.0
 ground_friction = 40.0
 air_acceleration = 10.0

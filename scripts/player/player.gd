@@ -12,7 +12,7 @@ extends CharacterBody3D
 
 @export_group("Jumping")
 @export var jump_velocity := 7.5         # upward speed at jump start
-@export var gravity_multiplier := 2.0    # higher = snappier, less floaty
+@export var gravity_multiplier := 2.0    # higher = snappier nd less floaty
 @export var jump_cut := 0.5              # releasing jump early multiplies upward speed by this
 @export var coyote_time := 0.1           # grace period to jump after leaving a ledge
 @export var jump_buffer_time := 0.1      # grace period for pressing jump just before
@@ -27,6 +27,13 @@ extends CharacterBody3D
 @export var tilt_amount := 1.0          # degrees of roll when strafing
 @export var tilt_smoothing := 6.0
 
+@export_group("Stamina")
+@export var sprint_seconds := 3.5
+@export var recover_seconds := 5.0
+@export var recover_delay := 0.6
+@export var tired_at := 0.3
+@export var bar_width := 320.0
+
 @export_group("Camera")
 @export var look_sensitivity := 0.002
 @onready var camera_pivot = $CameraPivot
@@ -38,11 +45,46 @@ var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
 var is_sprinting := false
 var controls_enabled := true
+var stamina := 1.0
 
+var _tired := false
+var _recover_pause := 0.0
+var _bar_fill: ColorRect
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_build_stamina_bar()
 
+func _build_stamina_bar() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	add_child(layer)
+
+	var track := ColorRect.new()
+	track.color = Color(1.0, 1.0, 1.0, 0.10)
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	track.anchor_left = 0.5
+	track.anchor_right = 0.5
+	track.anchor_top = 1.0
+	track.anchor_bottom = 1.0
+	track.offset_left = -bar_width * 0.5
+	track.offset_right = bar_width * 0.5
+	track.offset_top = -64.0
+	track.offset_bottom = -62.0
+	layer.add_child(track)
+
+	_bar_fill = ColorRect.new()
+	_bar_fill.color = Color(1.0, 1.0, 1.0, 0.88)
+	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar_fill.anchor_left = 0.5
+	_bar_fill.anchor_right = 0.5
+	_bar_fill.anchor_top = 1.0
+	_bar_fill.anchor_bottom = 1.0
+	_bar_fill.offset_left = -bar_width * 0.5
+	_bar_fill.offset_right = bar_width * 0.5
+	_bar_fill.offset_top = -64.0
+	_bar_fill.offset_bottom = -62.0
+	layer.add_child(_bar_fill)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
@@ -109,8 +151,21 @@ func _physics_process(delta: float) -> void:
 		input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
-	# sprint only while holding the key and actually moving
-	is_sprinting = Input.is_action_pressed("sprint") and input_dir != Vector2.ZERO
+	var wants_sprint := Input.is_action_pressed("sprint") and input_dir != Vector2.ZERO
+	is_sprinting = wants_sprint and not _tired and stamina > 0.0
+
+	if is_sprinting:
+		stamina = maxf(stamina - delta / maxf(sprint_seconds, 0.01), 0.0)
+		_recover_pause = recover_delay
+		if stamina <= 0.0:
+			_tired = true
+	else:
+		_recover_pause = maxf(_recover_pause - delta, 0.0)
+		if _recover_pause <= 0.0:
+			stamina = minf(stamina + delta / maxf(recover_seconds, 0.01), 1.0)
+		if _tired and stamina >= tired_at:
+			_tired = false
+
 	var target_speed := sprint_speed if is_sprinting else speed
 
 	#horizontal movement
@@ -123,18 +178,20 @@ func _physics_process(delta: float) -> void:
 		else:
 			horizontal = horizontal.move_toward(Vector3.ZERO, ground_friction * delta)
 	else:
-		# air: you can add speed in your input direction up to the top speed,
-		# but excess momentum (from a fast jump) is never taken away
 		if direction != Vector3.ZERO:
 			var along := horizontal.dot(direction)
 			var add := clampf(target_speed - along, 0.0, air_acceleration * delta)
 			horizontal += direction * add
+		if horizontal.length() > target_speed:
+			horizontal = horizontal.normalized() * target_speed
 
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 
 
 func _process(delta: float) -> void:
+	if _bar_fill != null:
+		_bar_fill.offset_right = -bar_width * 0.5 + bar_width * stamina
 	if camera == null:
 		return
 

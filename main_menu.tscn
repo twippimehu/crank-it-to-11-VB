@@ -127,6 +127,7 @@ theme_override_colors/font_color = Color(0.78, 0.63, 0.34, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 18
+text = "Jack is stranded in the forest. Can he get out in time?"
 
 [node name="Gap1" type="Control" parent="Margin/Column" unique_id=2069804936]
 custom_minimum_size = Vector2(0, 44)

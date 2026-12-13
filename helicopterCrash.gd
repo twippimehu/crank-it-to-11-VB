@@ -10,6 +10,7 @@ extends Node3D
 
 var repair_timer = 0.0
 var rotor_repaired = false
+var repair_speed = 1.0
 
 
 func _ready():
@@ -40,7 +41,7 @@ func _process(delta):
 		return
 
 	if Input.is_action_pressed("Tool") and looking_at_rotor():
-		repair_timer += delta
+		repair_timer += delta * repair_speed
 		print("Repair progress: ", snapped(repair_timer, 0.1))
 
 		if repair_timer >= 4.0:

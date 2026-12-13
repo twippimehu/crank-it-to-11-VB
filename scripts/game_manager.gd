@@ -12,6 +12,7 @@ signal night_failed
 @export var aim_range := 6.0
 @export var repair_seconds := 4.0
 @export var pickup_cue_range := 6.0
+@export var repair_speed_at_last_hour := 0.4
 
 
 @export_group("Sound")
@@ -94,6 +95,7 @@ func _process(delta: float) -> void:
 			on_rotor_fixed()
 	_update_cues()
 	_update_rotor_volume()
+	_update_cold()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -126,7 +128,7 @@ func try_use() -> void:
 		_use_fuel(can)
 		fuel_added = true
 		_set_task("Press F to get in the helicopter and fly away.")
-		_show_hint("The tank is full.", 3.0)
+		_thought("Tank is full. Time to leave this forest.", 4.0)
 		return
 	escape()
 
@@ -336,7 +338,7 @@ func _blackout_reveal() -> void:
 	_blackout = false
 	if ended:
 		return
-	_show_hint("The rotor is fixed.", 3.0)
+		_thought("The rotor is fixed. Now the tank.", 4.0)
 	if fuel_added:
 		_set_task("Press F to get in the helicopter and fly away.")
 	else:
@@ -404,6 +406,26 @@ func _back_to_menu() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(menu_scene)
 
+func _thought(text: String, hold: float = -1.0) -> void:
+	if _crank != null and _crank.has_method("show_thought"):
+		_crank.call("show_thought", text, hold)
+
+
+func _hour_fraction() -> float:
+	if _crank == null or not is_instance_valid(_crank):
+		return 0.0
+	if not ("hour" in _crank) or not ("last_hour" in _crank):
+		return 0.0
+	var last := float(_crank.get("last_hour"))
+	if last <= 1.0:
+		return 0.0
+	return clampf((float(_crank.get("hour")) - 1.0) / (last - 1.0), 0.0, 1.0)
+
+
+func _update_cold() -> void:
+	if helicopter == null or not ("repair_speed" in helicopter):
+		return
+	helicopter.set("repair_speed", lerpf(1.0, repair_speed_at_last_hour, _hour_fraction()))
 
 func _set_task(text: String) -> void:
 	if _task_panel != null and _task_panel.has_method("set_task"):
