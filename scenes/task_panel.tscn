@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://h6wpknj2osfu"]
-
-[ext_resource type="Script" uid="uid://bs01ld13vs0x" path="res://scripts/UI/task_panel.gd" id="1_656po"]
-
-[node name="TaskPanel" type="CanvasLayer" unique_id=1275903949]
-script = ExtResource("1_656po")
